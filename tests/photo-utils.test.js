@@ -185,5 +185,42 @@ describe('fetchPhotosFromGitHub', () => {
       'https://cdn.example/assets/images/photography-previews/2024-06-01_Summer.jpg'
     );
   });
+
+  test('skips directories and non-image files from the contents listing', async () => {
+    globalThis.fetch = async () => ({
+      ok: true,
+      json: async () => [
+        {
+          type: 'dir',
+          name: 'nested',
+          download_url: null,
+          sha: 'dir00001',
+          size: 0,
+          html_url: 'https://github.com/x',
+        },
+        {
+          type: 'file',
+          name: 'README.txt',
+          download_url: 'https://cdn.example/assets/images/photography/README.txt',
+          sha: 'text0001',
+          size: 1,
+          html_url: 'https://github.com/x',
+        },
+        {
+          type: 'file',
+          name: '2024-07-04_Flag.png',
+          download_url: 'https://cdn.example/assets/images/photography/2024-07-04_Flag.png',
+          sha: 'png00001',
+          size: 2,
+          html_url: 'https://github.com/x',
+        },
+      ],
+    });
+
+    const listed = await photos.fetchPhotosFromGitHub();
+
+    assert.equal(listed.length, 1);
+    assert.equal(listed[0].filename, '2024-07-04_Flag.png');
+  });
 });
 
