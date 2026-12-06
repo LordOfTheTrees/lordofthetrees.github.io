@@ -17,24 +17,26 @@ const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
 
+const {
+  LONG_SIDE,
+  MAX_BYTES,
+  previewName,
+  problemsFor,
+  assertOutsideOriginals: assertOutsideOriginalsPath
+} = require('./make-previews-policy');
+
 const ROOT = path.join(__dirname, '..');
 const SOURCE_DIR = path.join(ROOT, 'assets/images/photography');
 const PREVIEW_DIR = path.join(ROOT, 'assets/images/photography-previews');
-const LONG_SIDE = 1600;
 const START_QUALITY = 80;
 // Stay well under the 500 KB ceiling the check enforces.
 const TARGET_BYTES = 450 * 1024;
-const MAX_BYTES = 500 * 1024;
 const SOURCE_EXT = /\.(jpe?g|png|gif|webp)$/i;
 
 function listSources() {
   return fs.readdirSync(SOURCE_DIR)
     .filter((name) => SOURCE_EXT.test(name))
     .sort();
-}
-
-function previewName(filename) {
-  return filename.replace(/\.[^.]+$/i, '.jpg');
 }
 
 async function render(sourcePath, quality) {
@@ -71,23 +73,8 @@ async function inspect(buffer) {
   };
 }
 
-function problemsFor(info, label) {
-  const problems = [];
-  const longSide = Math.max(info.width || 0, info.height || 0);
-  if (info.format !== 'jpeg') problems.push(`${label} is ${info.format}, not jpeg`);
-  if (longSide > LONG_SIDE) problems.push(`${label} long side is ${longSide}, over ${LONG_SIDE}`);
-  if (info.bytes > MAX_BYTES) {
-    problems.push(`${label} is ${Math.round(info.bytes / 1024)} KB, over ${Math.round(MAX_BYTES / 1024)} KB`);
-  }
-  return problems;
-}
-
 function assertOutsideOriginals(destPath) {
-  const sourceRoot = path.resolve(SOURCE_DIR) + path.sep;
-  const resolved = path.resolve(destPath);
-  if (resolved.startsWith(sourceRoot) || resolved === path.resolve(SOURCE_DIR)) {
-    throw new Error(`refusing to write into the originals folder: ${destPath}`);
-  }
+  assertOutsideOriginalsPath(destPath, SOURCE_DIR);
 }
 
 async function main() {
