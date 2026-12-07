@@ -12,6 +12,64 @@ redirect_from:
 
 Newest entries are first. This is a record of what changed and what to measure. It is not a running A/B test. Active split tests, if any, live in `_data/experiments.yml`.
 
+## 2026-12-07
+
+Review: [issue #30](https://github.com/LordOfTheTrees/lordofthetrees.github.io/issues/30). `_data/experiments.yml` stays empty. This entry records the measurement fix, IndexNow, the post-end subscribe prompt, and the pre/post record for `post_end_subscribe`.
+
+### Baseline
+
+Pulled 2026-12-07, before this change.
+
+- Google had indexed 3 of 14 HTML sitemap URLs. The root property showed 7 impressions and 0 clicks in the last 7 days. The sitemap was resubmitted the same day and still sat pending, with no processed counts. The last Googlebot crawl of a root URL was 2026-11-23.
+- `public.visits` (Netlify `track-visit`): 54 rows in 7 days (~7.7 per day). Nothing filters bots out; the function accepts open cross-origin POSTs.
+- `public.treepage_events` (product beacon): **1** `page_view` in 7 days, with almost nothing since 2026-11-28 while `visits` kept logging several hits per day. The two pipelines disagreed, so experiment readouts were not trustworthy.
+
+### Measurement
+
+The browser tracker now POSTs to `/.netlify/functions/treepage-track` on the same Netlify app as `track-visit`, using `window.NETLIFY_FUNCTIONS_URL` from `_config.yml`. That avoids sending beacons straight to `*.supabase.co`, which blockers and some `sendBeacon` stacks handle differently than the visits POST. The Netlify function shares `supabase/functions/_shared/telemetry.mjs` with the Edge Function.
+
+The Edge Function accepts a missing `Origin` when `Referer` is the live site or localhost, because `sendBeacon` sometimes omits `Origin` even on allowed pages. `sendBeacon` now sends a `text/plain;charset=UTF-8` `Blob` body.
+
+**Trust `treepage_events` for product metrics and experiments** once deploy steps below are done. Treat `public.visits` as an unfiltered gross counter until it is retired.
+
+**Deploy (manual):**
+
+1. Netlify: deploy the updated functions bundle (includes `treepage-track.js`). Set `SUPABASE_SERVICE_ROLE_KEY` or `SUPABASE_SECRET_KEY` on that site if it is not already present; `track-visit` only needs the anon key, but product events insert with the service role.
+2. Supabase (optional but recommended): `supabase functions deploy treepage-track` from this repo so direct Edge ingest picks up the Referer fallback.
+
+### Discovery outside Google
+
+- **IndexNow.** Public key file `8f3c2a1b9d0e4f7a6b5c4d3e2f1a0b9c.txt` at the site root. `.github/workflows/indexnow.yml` waits for GitHub Pages after a push to `main` (or runs on `workflow_dispatch`), reads the live `sitemap.xml`, and POSTs the URL list to `https://api.indexnow.org/indexnow`. It does not run on pull requests.
+- **Atom feed.** The default layout head links `/feed.xml` with `<link rel="alternate" type="application/atom+xml">`. Sitemap content is unchanged.
+
+### Post-end subscribe
+
+Each post layout now includes `_includes/post-subscribe.html` after the article body and before Related writing: a short line and a link to Substack with `utm_campaign=post_end`. No form POST. Copy does not claim a back catalog; the publication is new. `track.js` still classifies `treeflow.substack.com` hosts as `substack_link_click`.
+
+### Experiment
+
+Pre/post only. No variant split.
+
+- key: `post_end_subscribe`
+- hypothesis: an end-of-post prompt produces the first attributed Substack clicks from post pages
+- metric: `substack_link_click` with `utm_campaign=post_end` (once the Netlify `treepage-track` deploy above is live)
+- start: merge date
+- check: 2027-01-04
+
+Expect inconclusive on current traffic.
+
+### `entity_and_hire_path` (check 2026-12-21)
+
+**On track to miss; inconclusive.** Indexed count is still 3 of 14 (target ≥10). Impressions are 7 in 7 days (target ≥20). No UTM-attributed Substack clicks or submits. Contact-page views in telemetry were from review verification, not visitors. Below 10 indexed URLs, the gap is off-site authority per the log rule.
+
+### Check next
+
+Around 2027-01-04:
+
+- Search Console: indexed HTML URLs and weekly impressions.
+- Telemetry: `substack_link_click` rows with `utm_campaign=post_end`, and daily `page_view` counts that roughly track real browsing (not `visits` alone).
+- IndexNow workflow: success on the first `main` push after merge.
+
 ## 2026-11-23
 
 Review: [issue #20](https://github.com/LordOfTheTrees/lordofthetrees.github.io/issues/20). Traffic is about 3 to 10 visitors a day, too thin to split. `_data/experiments.yml` stays empty. This entry is the pre/post record for `entity_and_hire_path`.

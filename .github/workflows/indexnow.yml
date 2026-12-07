@@ -1,0 +1,53 @@
+name: IndexNow
+
+# Ping Bing and partners with sitemap URLs after GitHub Pages deploys main.
+# Does not run on pull requests.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for GitHub Pages
+        run: sleep 120
+
+      - name: Fetch live sitemap
+        run: curl -fsSL "https://lordofthetrees.github.io/sitemap.xml" -o sitemap.xml
+
+      - name: Submit URLs to IndexNow
+        env:
+          INDEXNOW_KEY: 8f3c2a1b9d0e4f7a6b5c4d3e2f1a0b9c
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.request
+
+          key = os.environ["INDEXNOW_KEY"]
+          with open("sitemap.xml", encoding="utf-8") as f:
+              import re
+              urls = re.findall(r"<loc>([^<]+)</loc>", f.read())
+
+          payload = {
+              "host": "lordofthetrees.github.io",
+              "key": key,
+              "keyLocation": f"https://lordofthetrees.github.io/{key}.txt",
+              "urlList": urls,
+          }
+          body = json.dumps(payload).encode("utf-8")
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=body,
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=60) as resp:
+              print("IndexNow HTTP", resp.status, "for", len(urls), "URLs")
+          PY
