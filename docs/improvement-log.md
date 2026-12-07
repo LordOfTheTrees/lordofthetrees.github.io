@@ -46,6 +46,12 @@ The Edge Function accepts a missing `Origin` when `Referer` is the live site or 
 
 Each post layout now includes `_includes/post-subscribe.html` after the article body and before Related writing: a short line and a link to Substack with `utm_campaign=post_end`. No form POST. Copy does not claim a back catalog; the publication is new. `track.js` still classifies `treeflow.substack.com` hosts as `substack_link_click`.
 
+### Photography indexing
+
+On 2026-12-07, Search Console rejected a **Request indexing** for `/pages/photography/` after live testing reported indexing issues. The page returned 200 with a self-canonical, but the HTML had **no `<img>` tags**: the gallery was filled only after `fetchPhotosFromGitHub()` (unauthenticated GitHub Contents API), which likely fails or returns nothing during Googlebot render.
+
+The grid is now **built at Jekyll build time** from `_data/photography.yml` (`npm run photos:data`, checked in CI). `_includes/photography-gallery-static.html` emits thumbnail `<img>` elements that point at `assets/images/photography-thumbs/`; the lightbox still uses web-size previews and links to full-resolution originals in `assets/images/photography/`. `photography.js` reads the embedded JSON first and keeps filters and the modal as JS enhancements, with the GitHub API as fallback when the data file is absent.
+
 ### Experiment
 
 Pre/post only. No variant split.

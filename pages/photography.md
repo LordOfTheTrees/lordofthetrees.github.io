@@ -38,9 +38,7 @@ redirect_from:
 </div>
 
 <div id="photo-gallery" class="photo-gallery grid-view">
-  <div class="loading-spinner">
-    <p>Loading photography portfolio...</p>
-  </div>
+  {% include photography-gallery-static.html %}
 </div>
 
 <div id="photo-modal" class="photo-modal">

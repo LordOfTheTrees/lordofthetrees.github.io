@@ -14,13 +14,41 @@ document.addEventListener('DOMContentLoaded', function () {
   const dateFilter = document.getElementById('date-filter');
   const searchInput = document.getElementById('search-photos');
 
-  async function initPhotography() {
+  function loadStaticPhotos() {
+    const tag = document.getElementById('photography-data');
+    if (!tag) return null;
     try {
-      allPhotos = await fetchPhotosFromGitHub();
+      const rows = JSON.parse(tag.textContent || '[]');
+      if (!Array.isArray(rows) || rows.length === 0) return null;
+      return rows.map((row) => ({
+        id: String(row.filename || '').slice(0, 8),
+        filename: row.filename,
+        url: row.url,
+        thumbUrl: row.thumbUrl,
+        previewUrl: row.previewUrl,
+        title: row.title || row.filename,
+        location: row.location || 'Unknown',
+        date: row.date ? new Date(row.date) : new Date(),
+        description: row.description || ''
+      }));
     } catch (error) {
-      console.error('Error loading photos from GitHub:', error);
-      gallery.innerHTML = '<div class="no-photos"><p>Photos are temporarily unavailable. Please try again later.</p></div>';
-      return;
+      console.error('Error parsing static photography data:', error);
+      return null;
+    }
+  }
+
+  async function initPhotography() {
+    // Build-time list in _data/photography.yml keeps <img> tags in the static HTML
+    // for crawlers. GitHub API fetch remains a fallback when that data is absent.
+    allPhotos = loadStaticPhotos();
+    if (!allPhotos) {
+      try {
+        allPhotos = await fetchPhotosFromGitHub();
+      } catch (error) {
+        console.error('Error loading photos from GitHub:', error);
+        gallery.innerHTML = '<div class="no-photos"><p>Photos are temporarily unavailable. Please try again later.</p></div>';
+        return;
+      }
     }
 
     populateFilters();
