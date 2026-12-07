@@ -1,5 +1,7 @@
 const { test, describe } = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const { loadBrowserScript } = require('./helpers');
 
 const win = loadBrowserScript('assets/js/util.js');
@@ -123,5 +125,16 @@ describe('previewUrl', () => {
   test('an empty download url stays empty', () => {
     assert.equal(photos.previewUrl('', 'shot.jpg'), '');
   });
+});
+
+test('_data/photography.yml lists every original in the repo', () => {
+  const root = path.join(__dirname, '..');
+  const dataPath = path.join(root, '_data/photography.yml');
+  const sourceDir = path.join(root, 'assets/images/photography');
+  const sourceExt = /\.(jpe?g|png|gif|webp)$/i;
+  const sources = fs.readdirSync(sourceDir).filter((name) => sourceExt.test(name));
+  const yaml = fs.readFileSync(dataPath, 'utf8');
+  const listed = [...yaml.matchAll(/^ {2}- filename: (.+)$/gm)].map((match) => match[1]);
+  assert.deepEqual(listed.sort(), sources.sort());
 });
 

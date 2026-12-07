@@ -137,6 +137,19 @@ test('stores a truncated daily hash and drops ip, user agent, query, and email',
   assert.notEqual(nextDay, row.session_id);
 });
 
+test('accepts POST when Origin is missing but Referer is the live site', async () => {
+  const { status, inserted, allow } = await ingest(
+    { event: 'page_view', path: '/posts/octagon-elo-launch/' },
+    {
+      origin: '',
+      referer: 'https://lordofthetrees.github.io/posts/octagon-elo-launch/'
+    }
+  );
+  assert.equal(status, 204);
+  assert.equal(inserted.length, 1);
+  assert.equal(allow, 'https://lordofthetrees.github.io');
+});
+
 test('rejects unknown events, bad origins, opt-out, and oversized bodies', async () => {
   assert.equal((await ingest({ event: 'click' })).status, 400);
   assert.equal((await ingest('not-json')).status, 400);
@@ -274,7 +287,6 @@ function loadTracker(options) {
   const experiments = JSON.stringify(options.experiments || []);
   const script = {
     getAttribute(name) {
-      if (name === 'data-endpoint') return 'https://uwwokqqfnqtdlddbvqgk.supabase.co/functions/v1/treepage-track';
       if (name === 'data-experiments') return experiments;
       return null;
     }
@@ -289,6 +301,9 @@ function loadTracker(options) {
     }
   };
   const window = {
+    NETLIFY_FUNCTIONS_URL: options.netlifyUrl === false
+      ? undefined
+      : (options.netlifyUrl || 'https://remarkable-syrniki-5c721e.netlify.app'),
     location: {
       pathname: options.path || '/TreePage/',
       search: options.search || '',
@@ -351,7 +366,16 @@ test('tracker sends page_view with utm and skips storage, email, and opt-out', (
   assert.equal(view.device_class, 'desktop');
   assert.equal(JSON.stringify(page.events()).includes('person@example.com'), false);
   assert.equal(page.store.has('tp_exp_seed'), false);
-  assert.equal(page.sent[0].url, 'https://uwwokqqfnqtdlddbvqgk.supabase.co/functions/v1/treepage-track');
+  assert.equal(
+    page.sent[0].url,
+    'https://remarkable-syrniki-5c721e.netlify.app/.netlify/functions/treepage-track'
+  );
+
+  const direct = loadTracker({ netlifyUrl: false, scrollHeight: 5000, scrollY: 0 });
+  assert.equal(
+    direct.sent[0].url,
+    'https://uwwokqqfnqtdlddbvqgk.supabase.co/functions/v1/treepage-track'
+  );
 
   const quiet = loadTracker({ dnt: '1' });
   assert.equal(quiet.sent.length, 0);
@@ -411,9 +435,16 @@ test('tracker classifies clicks and keeps the experiment variant for the tab', (
       attrs: { href: 'https://treeflow.substack.com/?utm_source=lordofthetrees&utm_medium=site&utm_campaign=home_alt' }
     })
   });
+  page.fire('document', 'click', {
+    target: element({
+      tag: 'a',
+      text: 'subscribe on Substack',
+      attrs: { href: 'https://treeflow.substack.com/?utm_source=lordofthetrees&utm_medium=site&utm_campaign=post_end' }
+    })
+  });
   assert.equal(
     page.events().filter((event) => event.event === 'substack_link_click').length,
-    2
+    3
   );
 
   page.fire('document', 'click', {
@@ -450,4 +481,24 @@ test('tracker falls back to a text/plain keepalive fetch', () => {
   const page = loadTracker({ beacon: false, scrollHeight: 5000, scrollY: 0 });
   assert.equal(page.sent[0].contentType, 'text/plain;charset=UTF-8');
   assert.equal(JSON.parse(page.sent[0].body).event, 'page_view');
+});
+
+test('Netlify treepage-track handler ingests page_view', async () => {
+  const previousSalt = process.env.TELEMETRY_SALT;
+  process.env.TELEMETRY_SALT = SALT;
+  const { loadHandler } = require('./helpers');
+  const handler = loadHandler('netlify/functions/treepage-track.js');
+  const response = await handler({
+    httpMethod: 'POST',
+    headers: {
+      referer: 'https://lordofthetrees.github.io/',
+      'content-type': 'text/plain;charset=UTF-8',
+      'user-agent': 'TestAgent/1.0',
+      'x-forwarded-for': '203.0.113.4'
+    },
+    body: JSON.stringify({ event: 'page_view', path: '/', device_class: 'desktop' })
+  });
+  if (previousSalt === undefined) delete process.env.TELEMETRY_SALT;
+  else process.env.TELEMETRY_SALT = previousSalt;
+  assert.equal(response.statusCode, 204);
 });

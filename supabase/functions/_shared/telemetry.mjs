@@ -97,6 +97,20 @@ export function originAllowed(origin) {
   return url.hostname === 'localhost' || url.hostname === '127.0.0.1';
 }
 
+export function resolveAllowedOrigin(headers) {
+  const origin = headers.get('origin');
+  if (originAllowed(origin)) return origin;
+  const referer = headers.get('referer');
+  if (!referer) return null;
+  try {
+    const fromReferer = new URL(referer).origin;
+    if (originAllowed(fromReferer)) return fromReferer;
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 export function corsHeaders(origin) {
   const vary = { vary: 'Origin' };
   if (!originAllowed(origin)) return vary;
@@ -280,11 +294,11 @@ function jsonResponse(status, payload, headers) {
 }
 
 export async function handleTelemetry(request, deps) {
-  const origin = request.headers.get('origin');
-  const headers = corsHeaders(origin);
+  const allowedOrigin = resolveAllowedOrigin(request.headers);
+  const headers = corsHeaders(allowedOrigin);
 
   if (request.method === 'OPTIONS') {
-    if (!originAllowed(origin)) return new Response(null, { status: 403, headers });
+    if (!allowedOrigin) return new Response(null, { status: 403, headers });
     return new Response(null, { status: 204, headers });
   }
 
@@ -292,7 +306,7 @@ export async function handleTelemetry(request, deps) {
     return jsonResponse(405, { error: 'method not allowed' }, headers);
   }
 
-  if (!originAllowed(origin)) {
+  if (!allowedOrigin) {
     return jsonResponse(403, { error: 'origin not allowed' }, headers);
   }
 

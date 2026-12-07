@@ -14,7 +14,13 @@ TreePage records first-party product events so a biweekly review can measure tra
 
 That project also holds other sites. This table is namespaced for TreePage. Leave `public.visits`, `public.form_send_log`, and `public.octagonelo_events` alone.
 
-The tracker is `assets/js/track.js` (about 7 KB of source, under 3 KB gzipped, which is what GitHub Pages sends). It uses `navigator.sendBeacon` with a string body (`text/plain;charset=UTF-8`, a CORS-safelisted type, so the browser does not preflight). If `sendBeacon` is missing it falls back to `fetch` with `keepalive`. It does not use cookies, `localStorage`, or any third-party script.
+The tracker is `assets/js/track.js` (about 7 KB of source, under 3 KB gzipped, which is what GitHub Pages sends). It uses `navigator.sendBeacon` with a `text/plain;charset=UTF-8` body (a CORS-safelisted type, so the browser does not preflight). If `sendBeacon` is missing it falls back to `fetch` with `keepalive`. It does not use cookies, `localStorage`, or any third-party script.
+
+On the live site, `window.NETLIFY_FUNCTIONS_URL` points the beacon at
+`/.netlify/functions/treepage-track` on the same Netlify app that runs `track-visit`.
+That path runs the same validation and insert logic as the Supabase Edge Function, but
+it avoids third-party `*.supabase.co` requests from the browser. When the Netlify URL
+is unset locally, the client falls back to the Edge Function URL in the footer script.
 
 ## Relationship to `public.visits`
 
@@ -78,7 +84,13 @@ Keys and variant names are a lowercase letter followed by lowercase letters, dig
 
 ## Ingest
 
+`POST https://remarkable-syrniki-5c721e.netlify.app/.netlify/functions/treepage-track`
+(on production GitHub Pages; the Supabase Edge Function URL remains the fallback when
+Netlify is not configured.)
+
+Direct ingest still works at
 `POST https://uwwokqqfnqtdlddbvqgk.supabase.co/functions/v1/treepage-track`
+when the `Origin` or `Referer` is allowed.
 
 The function parses a JSON body whether the content type is `text/plain` or `application/json`. Opt-out, and a missing salt or missing Supabase env, return 204 and write nothing. Bodies larger than 4 KB, invalid JSON, and unknown event names return 400. An `experiment_exposure` without a valid key and variant returns 400. Each coarse session may record 180 events per 60 seconds inside one instance; the next request returns 429. The limit lives in memory, so two instances each keep their own counter.
 

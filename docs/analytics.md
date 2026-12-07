@@ -43,6 +43,11 @@ replace this pipeline. Leave `public.visits`, `track-visit`, and the weekly expo
 in place. The visits table can be retired later, once the new page views have a
 comparable history.
 
+`track-visit` accepts any cross-origin `POST` with open CORS. It does not inspect
+user agents, run JavaScript, or apply bot heuristics. Scripts may call it, but so can
+anything else that discovers the Netlify functions URL. Treat `public.visits` as a
+gross hit counter. Product metrics and experiments should use `treepage_events`.
+
 ## Stored fields
 
 The `visits` table holds exactly four fields per row:

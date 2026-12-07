@@ -1,0 +1,25 @@
+{%- assign photos = site.data.photography.photos -%}
+{%- if photos and photos.size > 0 -%}
+<script type="application/json" id="photography-data">{{ photos | jsonify }}</script>
+{%- for photo in photos -%}
+<div class="photo-item grid-view" data-index="{{ forloop.index0 }}">
+  <img src="{{ photo.thumbUrl | relative_url }}" alt="{{ photo.title | escape }}" class="photo-image"{% if forloop.index > 4 %} loading="lazy"{% endif %}>
+  <div class="photo-overlay">
+    <div class="photo-title">{{ photo.title | escape }}</div>
+    <div class="photo-location">{{ photo.location | escape }}</div>
+    {%- if photo.date -%}
+    <div class="photo-date">{{ photo.date | date: "%B %-d, %Y" }}</div>
+    {%- endif -%}
+  </div>
+  <div class="photo-info">
+    <div class="photo-title">{{ photo.title | escape }}</div>
+    <div class="photo-location">{{ photo.location | escape }}</div>
+    {%- if photo.date -%}
+    <div class="photo-date">{{ photo.date | date: "%B %-d, %Y" }}</div>
+    {%- endif -%}
+  </div>
+</div>
+{%- endfor -%}
+{%- else -%}
+<div class="no-photos"><p>Photography portfolio is being updated.</p></div>
+{%- endif -%}
