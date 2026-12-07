@@ -134,7 +134,7 @@ test('_data/photography.yml lists every original in the repo', () => {
   const sourceExt = /\.(jpe?g|png|gif|webp)$/i;
   const sources = fs.readdirSync(sourceDir).filter((name) => sourceExt.test(name));
   const yaml = fs.readFileSync(dataPath, 'utf8');
-  const listed = [...yaml.matchAll(/^  - filename: (.+)$/gm)].map((match) => match[1]);
+  const listed = [...yaml.matchAll(/^ {2}- filename: (.+)$/gm)].map((match) => match[1]);
   assert.deepEqual(listed.sort(), sources.sort());
 });
 
