@@ -74,11 +74,13 @@ originals does not treat them as extra photos:
   side, quality near 80, well under 500 KB. The lightbox image links to the
   full-resolution original.
 
-After adding or replacing a photo, generate both and commit them:
+After adding or replacing a photo, generate both derivatives, refresh the build-time
+gallery list, and commit them:
 
 ```
 npm run photos:thumbs
 npm run photos:previews
+npm run photos:data
 ```
 
 `scripts/make-previews.js` is the preview writer (`npm run photos:previews`).

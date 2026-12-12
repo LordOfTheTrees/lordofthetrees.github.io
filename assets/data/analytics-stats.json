@@ -1,27 +1,29 @@
 {
-  "totalVisits": 1553,
+  "totalVisits": 1607,
   "visitsAnalyzed": 1000,
   "visitsByCountry": {
-    "Unknown": 94,
-    "United States": 858,
+    "Unknown": 45,
+    "United States": 903,
     "Colombia": 1,
     "Singapore": 28,
     "Australia": 1,
-    "Germany": 1,
-    "China": 7,
+    "Germany": 2,
+    "China": 8,
     "South Africa": 1,
     "Hungary": 1,
     "The Netherlands": 4,
     "Hong Kong": 3,
-    "Canada": 1
+    "Canada": 1,
+    "Brazil": 1,
+    "T\u00fcrkiye": 1
   },
   "visitsByRegion": {
-    "Unknown, Unknown": 94,
-    "Connecticut, United States": 5,
-    "California, United States": 20,
-    "Unknown, United States": 544,
-    "Washington, United States": 16,
-    "Virginia, United States": 54,
+    "Unknown, Unknown": 45,
+    "California, United States": 34,
+    "Connecticut, United States": 3,
+    "Unknown, United States": 570,
+    "Washington, United States": 17,
+    "Virginia, United States": 59,
     "New York, United States": 12,
     "Illinois, United States": 2,
     "North Carolina, United States": 132,
@@ -41,7 +43,7 @@
     "Tennessee, United States": 4,
     "Nebraska, United States": 3,
     "New Mexico, United States": 1,
-    "Oregon, United States": 36,
+    "Oregon, United States": 37,
     "North Dakota, United States": 1,
     "Minnesota, United States": 1,
     "Alabama, United States": 2,
@@ -52,28 +54,16 @@
     "Texas, United States": 1,
     "Georgia, United States": 1,
     "Unknown, Hong Kong": 3,
-    "Quebec, Canada": 1
+    "Quebec, Canada": 1,
+    "Saxony, Germany": 1,
+    "Jiangxi, China": 1,
+    "Par\u00e1, Brazil": 1,
+    "Ankara, T\u00fcrkiye": 1
   },
   "timeline": [
     {
-      "date": "2026-06-13",
-      "count": 25
-    },
-    {
-      "date": "2026-06-14",
-      "count": 4
-    },
-    {
-      "date": "2026-06-15",
-      "count": 10
-    },
-    {
-      "date": "2026-06-16",
-      "count": 11
-    },
-    {
       "date": "2026-06-17",
-      "count": 8
+      "count": 4
     },
     {
       "date": "2026-06-18",
@@ -709,334 +699,38 @@
     },
     {
       "date": "2026-11-30",
+      "count": 6
+    },
+    {
+      "date": "2026-12-01",
+      "count": 10
+    },
+    {
+      "date": "2026-12-02",
+      "count": 4
+    },
+    {
+      "date": "2026-12-03",
+      "count": 1
+    },
+    {
+      "date": "2026-12-04",
+      "count": 19
+    },
+    {
+      "date": "2026-12-05",
+      "count": 7
+    },
+    {
+      "date": "2026-12-06",
+      "count": 7
+    },
+    {
+      "date": "2026-12-07",
       "count": 1
     }
   ],
   "visits": [
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-13T02:17:38.228+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-13T02:18:18.668+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-13T02:18:20.275+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-13T02:18:53.279+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-13T02:20:05.461+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-13T02:25:44.99+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-13T02:25:47.176+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-13T02:25:49.5+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-13T02:26:06.109+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-13T02:45:21.515+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-13T02:45:23.098+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-13T02:45:24.342+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-13T02:53:34.646+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-13T02:53:35.909+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-13T02:53:43.98+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Connecticut",
-      "city": "Hamden",
-      "timestamp": "2026-06-13T02:53:50.22+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Connecticut",
-      "city": "Hamden",
-      "timestamp": "2026-06-13T02:53:57.326+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-13T02:54:02.896+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-13T02:54:06.688+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-13T07:52:04.083+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-13T08:40:35.849+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-13T10:47:04.441+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-13T12:10:00.643+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "California",
-      "city": "Mountain View",
-      "timestamp": "2026-06-13T14:08:22.897+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-13T14:47:21.4+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-14T02:10:31.649+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-14T08:12:09.726+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-14T09:44:33.641+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-14T14:46:29.5+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-15T02:17:57.231+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-15T04:40:23.554+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-15T08:19:23.042+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-15T09:47:32.302+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-15T14:21:36.164+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-15T16:22:01.911+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-15T16:53:42.238+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "California",
-      "city": "Mountain View",
-      "timestamp": "2026-06-15T18:03:01.283+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-15T20:52:29.606+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-15T22:16:04.076+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-16T00:04:50.284+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "California",
-      "city": "Mountain View",
-      "timestamp": "2026-06-16T00:16:45.093+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-16T00:50:01.42+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-16T01:28:59.978+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-16T02:49:23.749+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-16T04:28:17.48+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-16T07:52:34.981+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-16T18:47:22.269+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-16T19:00:11.958+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-16T19:42:15.749+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-16T19:52:01.928+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-17T06:56:55.368+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-17T10:02:48.129+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-17T11:14:05.422+00:00"
-    },
-    {
-      "country": "Unknown",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-06-17T12:44:11.173+00:00"
-    },
     {
       "country": "Unknown",
       "region": "Unknown",
@@ -6712,7 +6406,331 @@
       "region": "North Carolina",
       "city": "Cary",
       "timestamp": "2026-11-30T01:48:01.391+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-11-30T08:15:23.041+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-11-30T08:15:23.551+00:00"
+    },
+    {
+      "country": "Germany",
+      "region": "Saxony",
+      "city": "Falkenstein",
+      "timestamp": "2026-11-30T09:53:09.558+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-11-30T18:06:52.242+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-11-30T18:28:15.641+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-01T08:21:42.642+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-01T08:21:43.853+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Oregon",
+      "city": "Prineville",
+      "timestamp": "2026-12-01T09:19:55.327+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-01T12:02:41.569+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-01T12:02:50.191+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-01T16:20:44.185+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Virginia",
+      "city": "Boydton",
+      "timestamp": "2026-12-01T19:48:09.69+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Washington",
+      "city": "Unknown",
+      "timestamp": "2026-12-01T20:39:00.904+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "California",
+      "city": "San Jose",
+      "timestamp": "2026-12-01T21:19:25.546+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-01T21:22:11.88+00:00"
+    },
+    {
+      "country": "China",
+      "region": "Jiangxi",
+      "city": "Nanchang",
+      "timestamp": "2026-12-02T10:42:07.762+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-02T12:09:44.8+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-02T15:22:57.476+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-02T16:14:26.265+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Virginia",
+      "city": "Ashburn",
+      "timestamp": "2026-12-03T11:08:43.44+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "California",
+      "city": "San Jose",
+      "timestamp": "2026-12-04T12:56:07.908+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "California",
+      "city": "San Jose",
+      "timestamp": "2026-12-04T12:58:16.243+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "California",
+      "city": "San Jose",
+      "timestamp": "2026-12-04T12:58:18.186+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "California",
+      "city": "San Jose",
+      "timestamp": "2026-12-04T12:58:20.45+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "California",
+      "city": "San Jose",
+      "timestamp": "2026-12-04T12:58:20.965+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "California",
+      "city": "San Jose",
+      "timestamp": "2026-12-04T12:58:22.195+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "California",
+      "city": "San Jose",
+      "timestamp": "2026-12-04T12:58:22.681+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "California",
+      "city": "San Jose",
+      "timestamp": "2026-12-04T12:58:24.37+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "California",
+      "city": "San Jose",
+      "timestamp": "2026-12-04T12:58:26.772+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "California",
+      "city": "San Jose",
+      "timestamp": "2026-12-04T12:58:27.059+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "California",
+      "city": "San Jose",
+      "timestamp": "2026-12-04T12:58:27.469+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "California",
+      "city": "San Jose",
+      "timestamp": "2026-12-04T12:58:29.684+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "California",
+      "city": "San Jose",
+      "timestamp": "2026-12-04T13:00:59.871+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "California",
+      "city": "San Jose",
+      "timestamp": "2026-12-04T13:01:00.495+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "California",
+      "city": "San Jose",
+      "timestamp": "2026-12-04T13:01:01.557+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "California",
+      "city": "San Jose",
+      "timestamp": "2026-12-04T13:01:04.576+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-04T13:27:39.274+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-04T13:27:39.28+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-04T20:40:25.225+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-05T03:53:03.913+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-05T09:55:58.692+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-05T09:55:58.731+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Virginia",
+      "city": "Ashburn",
+      "timestamp": "2026-12-05T10:04:31.408+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Virginia",
+      "city": "Ashburn",
+      "timestamp": "2026-12-05T10:04:55.384+00:00"
+    },
+    {
+      "country": "Brazil",
+      "region": "Par\u00e1",
+      "city": "Bragan\u00e7a",
+      "timestamp": "2026-12-05T12:23:16.693+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-05T13:33:21.028+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-06T01:21:42.992+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Virginia",
+      "city": "Ashburn",
+      "timestamp": "2026-12-06T10:03:38.184+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-06T10:30:24.144+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-06T12:16:43.238+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-06T12:16:44.735+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-06T16:13:53.621+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-06T20:26:21.633+00:00"
+    },
+    {
+      "country": "T\u00fcrkiye",
+      "region": "Ankara",
+      "city": "Ankara",
+      "timestamp": "2026-12-07T01:27:10.516+00:00"
     }
   ],
-  "lastUpdated": "2026-11-30T06:20:51.880754+00:00"
+  "lastUpdated": "2026-12-07T06:23:25.157291+00:00"
 }

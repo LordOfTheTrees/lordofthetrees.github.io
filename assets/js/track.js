@@ -3,14 +3,16 @@
 (function (w, d) {
   'use strict';
 
-  const fallback = 'https://uwwokqqfnqtdlddbvqgk.supabase.co/functions/v1/treepage-track';
+  const supabaseFallback = 'https://uwwokqqfnqtdlddbvqgk.supabase.co/functions/v1/treepage-track';
+  const netlifyBase = typeof w.NETLIFY_FUNCTIONS_URL === 'string' ? w.NETLIFY_FUNCTIONS_URL.replace(/\/$/, '') : '';
   const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign'];
   const utmRe = /^[-A-Za-z0-9._~+]{1,64}$/;
   const keyRe = /^[a-z][a-z0-9_]{0,39}$/;
   const varRe = /^[a-z][a-z0-9_]{0,31}$/;
   const marks = [25, 50, 75, 100];
   const tag = d.currentScript;
-  const endpoint = (tag && tag.getAttribute('data-endpoint')) || fallback;
+  const endpoint = (tag && tag.getAttribute('data-endpoint'))
+    || (netlifyBase ? `${netlifyBase}/.netlify/functions/treepage-track` : supabaseFallback);
   let experiments = [];
   try {
     const parsed = JSON.parse((tag && tag.getAttribute('data-experiments')) || '[]');
@@ -61,7 +63,11 @@
       const json = JSON.stringify(body);
       if (json.length > 2000) return;
       const nav = w.navigator;
-      if (nav && typeof nav.sendBeacon === 'function' && nav.sendBeacon(endpoint, json)) return;
+      const BlobCtor = w.Blob;
+      const blob = typeof BlobCtor === 'function'
+        ? new BlobCtor([json], { type: 'text/plain;charset=UTF-8' })
+        : json;
+      if (nav && typeof nav.sendBeacon === 'function' && nav.sendBeacon(endpoint, blob)) return;
       w.fetch(endpoint, {
         method: 'POST',
         body: json,

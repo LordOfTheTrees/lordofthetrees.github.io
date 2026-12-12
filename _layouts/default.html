@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }} feed" href="{{ '/feed.xml' | absolute_url }}">
   {% comment %}
     jekyll-seo-tag copies author.url onto its Person and does not emit author.links.
     Insert sameAs into that Person object. No extra schema type is added.

@@ -16,12 +16,18 @@ const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
 
+const {
+  LONG_SIDE,
+  MAX_BYTES,
+  thumbName,
+  problemsFor,
+  assertOutsideOriginals: assertOutsideOriginalsPath
+} = require('./photo-thumbnails-policy');
+
 const ROOT = path.join(__dirname, '..');
 const SOURCE_DIR = path.join(ROOT, 'assets/images/photography');
 const THUMB_DIR = path.join(ROOT, 'assets/images/photography-thumbs');
-const LONG_SIDE = 800;
 const TARGET_BYTES = 100 * 1024;
-const MAX_BYTES = 120 * 1024;
 const SOURCE_EXT = /\.(jpe?g|png|gif|webp)$/i;
 
 function listSources() {
@@ -30,8 +36,8 @@ function listSources() {
     .sort();
 }
 
-function thumbName(filename) {
-  return filename.replace(/\.[^.]+$/i, '.jpg');
+function assertOutsideOriginals(destPath) {
+  assertOutsideOriginalsPath(destPath, SOURCE_DIR);
 }
 
 async function render(sourcePath, quality) {
@@ -68,17 +74,6 @@ async function inspect(buffer) {
   };
 }
 
-function problemsFor(info, label) {
-  const problems = [];
-  const longSide = Math.max(info.width || 0, info.height || 0);
-  if (info.format !== 'jpeg') problems.push(`${label} is ${info.format}, not jpeg`);
-  if (longSide > LONG_SIDE) problems.push(`${label} long side is ${longSide}, over ${LONG_SIDE}`);
-  if (info.bytes > MAX_BYTES) {
-    problems.push(`${label} is ${Math.round(info.bytes / 1024)} KB, over ${Math.round(MAX_BYTES / 1024)} KB`);
-  }
-  return problems;
-}
-
 async function main() {
   const check = process.argv.includes('--check');
   const sources = listSources();
@@ -91,6 +86,7 @@ async function main() {
     const destName = thumbName(name);
     const destPath = path.join(THUMB_DIR, destName);
     const sourcePath = path.join(SOURCE_DIR, name);
+    assertOutsideOriginals(destPath);
 
     if (check) {
       if (!fs.existsSync(destPath)) {

@@ -403,8 +403,23 @@
     }
   }
 
-  .related-writing {
+  .post-subscribe {
     margin-top: $spacing-unit;
+    padding: $spacing-unit / 2 0;
+    border-top: 1px solid $border-color;
+
+    h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.45rem;
+    }
+
+    p {
+      margin-bottom: 0;
+    }
+  }
+
+  .related-writing {
+    margin-top: $spacing-unit / 2;
     padding-top: $spacing-unit / 2;
     border-top: 1px solid $border-color;
 
