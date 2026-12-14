@@ -67,7 +67,8 @@ image:
   <div class="wrap">
     <h2>Writing</h2>
     <div class="writing-layout">
-      <div>
+      <div class="writing-main">
+        {% include home-treeflow-latest.html %}
         {% assign features = site.posts | where: "homepage", "feature" %}
         {% assign feature = features | first %}
         {% if feature %}
@@ -93,7 +94,6 @@ image:
           </a>
         </article>
         {% endfor %}
-        {% include home-treeflow-latest.html %}
         <a class="archive" href="{{ '/pages/posts/' | relative_url }}">All writing</a>
       </div>
       <aside class="subscribe">
