@@ -9,6 +9,14 @@
 - [Writing](https://lordofthetrees.github.io/pages/posts/): Notes on quarterback evaluation, consumer behavior, Combat Cognition, and the OctagonELO launch.
 - [Contact](https://lordofthetrees.github.io/pages/contact/): Advisory projects, collaborations, speaking, and conversations about roles. LinkedIn is the fastest route.
 
+## TreeFlow (Substack)
+
+Newer writing lives on Substack at treeflow.substack.com, including essays published December 12, 2026:
+
+- [On Doing Less](https://treeflow.substack.com/p/on-doing-less?utm_source=lordofthetrees&utm_medium=site&utm_campaign=llms_treeflow_on_doing_less): Fighting maximalist AI by choosing what not to build.
+- [The Next Step](https://treeflow.substack.com/p/the-next-step?utm_source=lordofthetrees&utm_medium=site&utm_campaign=llms_treeflow_the_next_step): Why TreeFlow exists and what the publication covers.
+- [TreeFlow home](https://treeflow.substack.com/?utm_source=lordofthetrees&utm_medium=site&utm_campaign=llms_treeflow): Subscribe to the same writing by email.
+
 ## Writing
 
 - [OctagonELO Is Live: Pre-Fight MMA Predictions You Can Read](https://lordofthetrees.github.io/posts/octagon-elo-launch/): Launch note for pre-fight probabilities, finish and decision splits, and intervals that widen when a bout is hard to call.

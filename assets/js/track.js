@@ -20,6 +20,8 @@
   let utm = null;
   const seen = {};
   let optedOut = false;
+  let sessionAssignments = {};
+  const TF = 'latest_on_treeflow';
 
   function privacyOptOut() {
     try {
@@ -109,7 +111,10 @@
     const host = hostOf(href);
     if (isResume(link, href)) { track('resume_download', withHost(host)); return; }
     if (host === 'substack.com' || host.endsWith('.substack.com')) {
-      track('substack_link_click');
+      const v = sessionAssignments[TF];
+      const extra = { props: { in_block: Boolean(link.closest('.treeflow-latest')) } };
+      if (v) { extra.experiment_key = TF; extra.variant = v; }
+      track('substack_link_click', extra);
       return;
     }
     if (link.closest('article.card, .project-card, .more-work')) {
@@ -154,6 +159,11 @@
     return variants;
   }
 
+  function tfExposure() {
+    const v = sessionAssignments[TF];
+    return v && { experiment_key: TF, variant: v };
+  }
+
   function assignVariants() {
     const assigned = {};
     const usable = [];
@@ -191,10 +201,16 @@
     optedOut = privacyOptOut();
     if (optedOut) return;
     const assigned = assignVariants();
+    sessionAssignments = assigned;
+    const path = w.location.pathname || '';
+    if ((path === '/' || path === '/index.html') && assigned[TF] === 'treatment') {
+      const el = d.getElementById('treeflow-latest-block');
+      if (el) el.hidden = false;
+    }
     w.TreePage = Object.assign(w.TreePage || {}, {
       experiment(key) { return assigned[key] || null; }
     });
-    track('page_view');
+    track('page_view', (path === '/' || path === '/index.html') ? tfExposure() || undefined : undefined);
     Object.keys(assigned).forEach((key) => {
       track('experiment_exposure', { experiment_key: key, variant: assigned[key] });
     });

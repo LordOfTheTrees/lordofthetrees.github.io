@@ -4,7 +4,7 @@ title: About Me
 permalink: /pages/about/
 prose: true
 description: "Andrew Erbs on the gap between how systems are supposed to work and how people behave, from the Navy and Amazon to research at Yale and applied AI at GO Media."
-last_modified_at: 2026-11-23
+last_modified_at: 2026-12-14
 redirect_from:
   - /TreePage/pages/about/
 ---
@@ -30,6 +30,19 @@ The consumer research I did at Yale's Center for Customer Insights pushed me fur
 ## What I work on
 
 I also can't stop building things. Not as a hobby, exactly. More like a compulsion. When I hit friction I can't stop thinking about it until I've either solved it or convinced myself it's unsolvable. That's led me to ship a consumer app for tactical cognitive training, build AI-powered automation tools for PM workflows, develop a quantitative platform for quarterback evaluation, and wire together a personalized news intelligence system. None of them started as portfolio pieces. Each one started with a specific annoyance I couldn't ignore.
+
+Selected writing on that quarterback work:
+
+- [Quantifying QB Success: A 25-Year Analysis of First-Round Performance, Part 1]({{ '/posts/quantifying_QB_success_Pt_1/' | relative_url }})
+- [Quantifying QB Success: Temporal Weighting Patterns in Contract Decisions, Part 2]({{ '/posts/quantifying_QB_success_PT_2/' | relative_url }})
+- [Quantifying QB Success: Archetypal Trajectories and Current Pending Decisions (Part 3)]({{ '/posts/quantifying_QB_success_Pt_3/' | relative_url }})
+
+## Writing on TreeFlow
+
+Newer essays are on [TreeFlow](https://treeflow.substack.com/?utm_source=lordofthetrees&utm_medium=site&utm_campaign=about_treeflow) (treeflow.substack.com). Recent posts:
+
+- [On Doing Less](https://treeflow.substack.com/p/on-doing-less?utm_source=lordofthetrees&utm_medium=site&utm_campaign=about_treeflow_on_doing_less) (December 12, 2026)
+- [The Next Step](https://treeflow.substack.com/p/the-next-step?utm_source=lordofthetrees&utm_medium=site&utm_campaign=about_treeflow_the_next_step) (December 12, 2026)
 
 ## Elsewhere
 

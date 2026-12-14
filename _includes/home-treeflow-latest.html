@@ -1,0 +1,12 @@
+{%- assign tf = site.data.treeflow_latest -%}
+<div id="treeflow-latest-block" class="treeflow-latest" hidden>
+  <h3>Latest on TreeFlow</h3>
+  <p class="treeflow-latest__date">{{ tf.published_on | date: "%B %-d, %Y" }}</p>
+  <p class="treeflow-latest__title">
+    <a href="{{ tf.essay_url }}?utm_source=lordofthetrees&amp;utm_medium=site&amp;utm_campaign=latest_on_treeflow_essay" target="_blank" rel="noopener noreferrer">{{ tf.title }}</a>
+  </p>
+  <p class="treeflow-latest__excerpt">{{ tf.excerpt }}</p>
+  <p class="treeflow-latest__more">
+    <a href="{{ tf.publication_url }}?utm_source=lordofthetrees&amp;utm_medium=site&amp;utm_campaign=latest_on_treeflow_pub" target="_blank" rel="noopener noreferrer">More on TreeFlow</a>
+  </p>
+</div>

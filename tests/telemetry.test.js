@@ -181,6 +181,28 @@ test('rejects unknown events, bad origins, opt-out, and oversized bodies', async
   assert.equal(get.status, 405);
 });
 
+test('page_view and substack_link_click may carry experiment columns', async () => {
+  const view = await ingest({
+    event: 'page_view',
+    path: '/',
+    experiment_key: 'latest_on_treeflow',
+    variant: 'treatment'
+  });
+  assert.equal(view.inserted[0].experiment_key, 'latest_on_treeflow');
+  assert.equal(view.inserted[0].variant, 'treatment');
+
+  const click = await ingest({
+    event: 'substack_link_click',
+    path: '/',
+    experiment_key: 'latest_on_treeflow',
+    variant: 'control',
+    props: { in_block: false }
+  });
+  assert.equal(click.inserted[0].experiment_key, 'latest_on_treeflow');
+  assert.equal(click.inserted[0].variant, 'control');
+  assert.equal(click.inserted[0].props.in_block, false);
+});
+
 test('experiment exposure requires a valid key and variant, and rate limits per session', async () => {
   const bad = await ingest({ event: 'experiment_exposure', experiment_key: 'Bad', variant: 'control' });
   assert.equal(bad.status, 400);
@@ -292,11 +314,15 @@ function loadTracker(options) {
       return null;
     }
   };
+  const domNodes = options.domNodes || {};
   const document = {
     readyState: options.readyState || 'interactive',
     currentScript: script,
     referrer: options.referrer || '',
     documentElement: { scrollHeight: options.scrollHeight || 5000 },
+    getElementById(id) {
+      return domNodes[id] || null;
+    },
     addEventListener(type, fn) {
       (listeners.document[type] || (listeners.document[type] = [])).push(fn);
     }
@@ -480,6 +506,36 @@ test('tracker classifies clicks and keeps the experiment variant for the tab', (
     page.events().filter((event) => event.event === 'scroll_depth').map((event) => event.props.depth),
     [25]
   );
+});
+
+test('homepage latest_on_treeflow tags page_view and substack clicks', () => {
+  const block = { hidden: true, classList: { add() {} } };
+  const page = loadTracker({
+    path: '/',
+    experiments: [{ key: 'latest_on_treeflow', variants: ['control', 'treatment'] }],
+    scrollHeight: 5000,
+    scrollY: 0,
+    domNodes: { 'treeflow-latest-block': block }
+  });
+  const view = page.events().find((event) => event.event === 'page_view');
+  assert.equal(view.experiment_key, 'latest_on_treeflow');
+  assert.ok(view.variant === 'control' || view.variant === 'treatment');
+  if (view.variant === 'treatment') {
+    assert.equal(block.hidden, false);
+  }
+
+  const blockWrap = element({ tag: 'div', classes: ['treeflow-latest'] });
+  page.fire('document', 'click', {
+    target: element({
+      tag: 'a',
+      parent: blockWrap,
+      attrs: { href: 'https://treeflow.substack.com/p/on-doing-less' }
+    })
+  });
+  const click = page.events().filter((event) => event.event === 'substack_link_click').pop();
+  assert.equal(click.experiment_key, 'latest_on_treeflow');
+  assert.equal(click.variant, view.variant);
+  assert.equal(click.props.in_block, true);
 });
 
 test('tracker falls back to a text/plain keepalive fetch', () => {

@@ -6,7 +6,7 @@ description: "Andrew Erbs, Director of AI Solutions at GO Media. Work and writin
 redirect_from:
   - /TreePage/
   - /TreePage/index.html
-last_modified_at: 2026-11-23
+last_modified_at: 2026-12-14
 image:
   path: /assets/images/profile.jpg
   width: 400
@@ -93,6 +93,7 @@ image:
           </a>
         </article>
         {% endfor %}
+        {% include home-treeflow-latest.html %}
         <a class="archive" href="{{ '/pages/posts/' | relative_url }}">All writing</a>
       </div>
       <aside class="subscribe">
@@ -102,7 +103,7 @@ image:
           <input type="email" name="email" placeholder="Email" aria-label="Email" autocomplete="email" required>
           <button type="submit">Subscribe</button>
         </form>
-        <p class="alt"><a href="https://treeflow.substack.com/?utm_source=lordofthetrees&amp;utm_medium=site&amp;utm_campaign=home_alt" target="_blank" rel="noopener noreferrer">Substack</a> · <a href="https://linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="{{ '/pages/posts/' | relative_url }}">Archive</a></p>
+        <p class="alt"><a href="https://linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="{{ '/pages/posts/' | relative_url }}">Archive</a></p>
       </aside>
     </div>
   </div>

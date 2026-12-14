@@ -3,7 +3,7 @@ layout: page
 title: Projects
 permalink: /pages/projects/
 description: "Projects by Andrew Erbs, including OctagonELO, a quarterback evaluation framework, and Combat Cognition, plus downloadable reports and white papers."
-last_modified_at: 2026-11-23
+last_modified_at: 2026-12-14
 redirect_from:
   - /TreePage/pages/projects/
 ---
@@ -46,6 +46,15 @@ Below is a selection of personal and academic projects I've worked on.
     </div>
   {% endfor %}
 </div>
+
+## Selected writing
+
+Posts that go deeper on the projects above:
+
+- [Quantifying QB Success: A 25-Year Analysis of First-Round Performance, Part 1]({{ '/posts/quantifying_QB_success_Pt_1/' | relative_url }})
+- [Quantifying QB Success: Temporal Weighting Patterns in Contract Decisions, Part 2]({{ '/posts/quantifying_QB_success_PT_2/' | relative_url }})
+- [Quantifying QB Success: Archetypal Trajectories and Current Pending Decisions (Part 3)]({{ '/posts/quantifying_QB_success_Pt_3/' | relative_url }})
+- [Combat Cognition Beta: Train the Space Between Classes]({{ '/posts/combat-cognition-beta-announcement/' | relative_url }})
 
 ## Documents
 
