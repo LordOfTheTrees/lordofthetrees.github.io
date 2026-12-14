@@ -288,6 +288,7 @@ function loadTracker(options) {
   const script = {
     getAttribute(name) {
       if (name === 'data-experiments') return experiments;
+      if (name === 'data-endpoint') return options.endpoint || null;
       return null;
     }
   };
@@ -368,13 +369,17 @@ test('tracker sends page_view with utm and skips storage, email, and opt-out', (
   assert.equal(page.store.has('tp_exp_seed'), false);
   assert.equal(
     page.sent[0].url,
-    'https://remarkable-syrniki-5c721e.netlify.app/.netlify/functions/treepage-track'
+    'https://uwwokqqfnqtdlddbvqgk.supabase.co/functions/v1/treepage-track'
   );
 
-  const direct = loadTracker({ netlifyUrl: false, scrollHeight: 5000, scrollY: 0 });
+  const netlifyOverride = loadTracker({
+    endpoint: 'https://remarkable-syrniki-5c721e.netlify.app/.netlify/functions/treepage-track',
+    scrollHeight: 5000,
+    scrollY: 0
+  });
   assert.equal(
-    direct.sent[0].url,
-    'https://uwwokqqfnqtdlddbvqgk.supabase.co/functions/v1/treepage-track'
+    netlifyOverride.sent[0].url,
+    'https://remarkable-syrniki-5c721e.netlify.app/.netlify/functions/treepage-track'
   );
 
   const quiet = loadTracker({ dnt: '1' });
@@ -483,9 +488,18 @@ test('tracker falls back to a text/plain keepalive fetch', () => {
   assert.equal(JSON.parse(page.sent[0].body).event, 'page_view');
 });
 
-test('Netlify treepage-track handler ingests page_view', async () => {
-  const previousSalt = process.env.TELEMETRY_SALT;
+test('Netlify treepage-track returns 503 when Supabase is not configured', async () => {
+  const envBackup = {
+    TELEMETRY_SALT: process.env.TELEMETRY_SALT,
+    SUPABASE_URL: process.env.SUPABASE_URL,
+    SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
+    SUPABASE_SECRET_KEY: process.env.SUPABASE_SECRET_KEY
+  };
   process.env.TELEMETRY_SALT = SALT;
+  delete process.env.SUPABASE_URL;
+  delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+  delete process.env.SUPABASE_SECRET_KEY;
+
   const { loadHandler } = require('./helpers');
   const handler = loadHandler('netlify/functions/treepage-track.js');
   const response = await handler({
@@ -498,7 +512,55 @@ test('Netlify treepage-track handler ingests page_view', async () => {
     },
     body: JSON.stringify({ event: 'page_view', path: '/', device_class: 'desktop' })
   });
-  if (previousSalt === undefined) delete process.env.TELEMETRY_SALT;
-  else process.env.TELEMETRY_SALT = previousSalt;
+
+  Object.assign(process.env, envBackup);
+  for (const key of ['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'SUPABASE_SECRET_KEY']) {
+    if (envBackup[key] === undefined) delete process.env[key];
+  }
+
+  assert.equal(response.statusCode, 503);
+  assert.deepEqual(JSON.parse(response.body), {
+    error: 'telemetry unavailable',
+    reason: 'missing_supabase_config'
+  });
+});
+
+test('Netlify treepage-track handler ingests page_view', async () => {
+  const envBackup = {
+    TELEMETRY_SALT: process.env.TELEMETRY_SALT,
+    SUPABASE_URL: process.env.SUPABASE_URL,
+    SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY
+  };
+  process.env.TELEMETRY_SALT = SALT;
+  process.env.SUPABASE_URL = 'https://uwwokqqfnqtdlddbvqgk.supabase.co';
+  process.env.SUPABASE_SERVICE_ROLE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.test';
+
+  const previousFetch = global.fetch;
+  global.fetch = async (url) => {
+    if (String(url).includes('/rest/v1/treepage_events')) {
+      return { ok: true };
+    }
+    throw new Error(`unexpected fetch: ${url}`);
+  };
+
+  const { loadHandler } = require('./helpers');
+  const handler = loadHandler('netlify/functions/treepage-track.js');
+  const response = await handler({
+    httpMethod: 'POST',
+    headers: {
+      referer: 'https://lordofthetrees.github.io/',
+      'content-type': 'text/plain;charset=UTF-8',
+      'user-agent': 'TestAgent/1.0',
+      'x-forwarded-for': '203.0.113.4'
+    },
+    body: JSON.stringify({ event: 'page_view', path: '/', device_class: 'desktop' })
+  });
+
+  global.fetch = previousFetch;
+  Object.assign(process.env, envBackup);
+  for (const key of ['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY']) {
+    if (envBackup[key] === undefined) delete process.env[key];
+  }
+
   assert.equal(response.statusCode, 204);
 });
