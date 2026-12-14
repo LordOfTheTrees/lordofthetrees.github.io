@@ -12,6 +12,78 @@ redirect_from:
 
 Newest entries are first. This is a record of what changed and what to measure. It is not a running A/B test. Active split tests, if any, live in `_data/experiments.yml`.
 
+## 2026-12-14
+
+Review: [issue #34](https://github.com/LordOfTheTrees/lordofthetrees.github.io/issues/34), experiment proposal 3. `_data/experiments.yml` is for client-side session split tests (`experiment_exposure` in the browser); this holdout is implemented in page content only, so that file is unchanged.
+
+### Baseline
+
+Google URL inspection on 2026-12-14:
+
+- **5 of 14** HTML sitemap URLs indexed: `/`, `/pages/about/`, `/pages/contact/`, `/pages/photography/`, `/pages/projects/`.
+- **Unknown to Google:** `/pages/posts/` and all **7** sitemap posts (the welcome post is out of the sitemap).
+- **Request indexing** was submitted on 2026-12-14 for all 7 posts. Treatment and holdout received the same manual request; the only deliberate difference between arms is new internal links from indexed pages.
+
+### Experiment
+
+Randomized holdout (not a client-side split).
+
+- **key:** `internal_link_holdout`
+- **hypothesis:** Contextual links from already-indexed pages (`/pages/about/`, `/pages/projects/`) get assigned posts indexed faster than posts with no new links from those pages.
+- **unit:** post URL (7 sitemap posts).
+- **randomization:** Sort the 7 post paths lexicographically, then Fisher–Yates shuffle with a **mulberry32** PRNG seeded with **`20261214`** (review date as an integer). The first 4 shuffled URLs are **treatment**; the last 3 are **holdout**. No hand-picking.
+
+**Treatment (new links from About and/or Projects):**
+
+| Post URL |
+| --- |
+| `https://lordofthetrees.github.io/posts/quantifying_QB_success_Pt_1/` |
+| `https://lordofthetrees.github.io/posts/quantifying_QB_success_PT_2/` |
+| `https://lordofthetrees.github.io/posts/quantifying_QB_success_Pt_3/` |
+| `https://lordofthetrees.github.io/posts/combat-cognition-beta-announcement/` |
+
+**Holdout (no new links from any page):**
+
+| Post URL |
+| --- |
+| `https://lordofthetrees.github.io/posts/octagon-elo-launch/` |
+| `https://lordofthetrees.github.io/posts/QB_Injuries/` |
+| `https://lordofthetrees.github.io/posts/Corona/` |
+
+- **primary metric:** indexed yes/no per post URL (Google Search Console URL inspection).
+- **start:** merge date of this change.
+- **check:** 2027-01-04 (early read).
+- **read / end:** 2027-01-11 (primary read).
+- **analysis:** Arm × indexed 2×2 crosstab; **Fisher’s exact test** (expected cell counts under 5). Report counts and one-sided *p* as a **directional** read only (treatment indexed rate vs holdout). **Never** declare a winner on *n* = 7.
+- **guardrail:** Do **not** submit another manual **Request indexing** for any of the 7 posts until the 2027-01-11 read.
+
+### Change (`internal_link_holdout`)
+
+- **Treatment:** `/pages/about/` adds a short Selected writing list (QB trilogy). `/pages/projects/` adds Selected writing (QB trilogy plus Combat Cognition beta). No other on-site post URLs are edited for this experiment.
+- **Holdout:** no new links from About, Projects, or elsewhere to those three posts.
+- Posts, `/pages/posts/`, the sitemap, and existing links to these posts elsewhere on the site are unchanged.
+
+### Site-to-Substack links (separate change)
+
+Part of two-way Substack wiring ([issue #34](https://github.com/LordOfTheTrees/lordofthetrees.github.io/issues/34) proposal 1), **site side only**. The Substack about page still does not link back to lordofthetrees.github.io as of 2026-12-14.
+
+- **key:** `substack_site_links` (pre/post; not part of `internal_link_holdout`)
+- **hypothesis:** Outbound links from the site to TreeFlow and its newest essays lift indexed HTML URL count and weekly Search Console impressions (off-site authority and discovery).
+- **baseline (2026-12-14):** 5 of 14 sitemap URLs indexed; 10 impressions in the last 7 days (Search Console root property); no `referrer_domain=substack.com` product sessions on record.
+- **change:** Homepage and `/pages/about/` add a short **Writing on TreeFlow** block linking `https://treeflow.substack.com`, [On Doing Less](https://treeflow.substack.com/p/on-doing-less), and [The Next Step](https://treeflow.substack.com/p/the-next-step) (both published 2026-12-12; URLs from the live feed). `llms.txt` lists the same essays; Person JSON-LD adds `workExample` Article entries (canonical essay URLs, no UTM on identity fields). **No** new or removed links to any of the 7 GitHub Pages blog posts.
+- **metrics:** indexed HTML URL count; weekly impressions; optional telemetry `referrer_domain=substack.com` once product tracking is live.
+- **check:** 2027-01-04
+- **read / end:** 2027-01-11
+- **analysis:** Before/after read only (single property; no holdout).
+
+### Check next
+
+Around **2027-01-04** and again on **2027-01-11**:
+
+- URL inspection on each of the 7 post URLs; record indexed vs unknown.
+- Fill the crosstab and run Fisher’s exact (directional: treatment indexed proportion vs holdout).
+- Search Console: indexed HTML URLs and weekly impressions for the `substack_site_links` read.
+
 ## 2026-12-07
 
 Review: [issue #30](https://github.com/LordOfTheTrees/lordofthetrees.github.io/issues/30). `_data/experiments.yml` stays empty. This entry records the measurement fix, IndexNow, the post-end subscribe prompt, and the pre/post record for `post_end_subscribe`.

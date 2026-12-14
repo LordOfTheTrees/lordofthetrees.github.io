@@ -403,6 +403,22 @@ p.date {
   color: #e4dff3;
 }
 
+.subscribe .treeflow-essays {
+  margin: 0 0 1.1rem;
+  padding-left: 1.1rem;
+  font-size: 0.95rem;
+  color: #e4dff3;
+}
+
+.subscribe .treeflow-essays li {
+  margin-bottom: 0.35rem;
+}
+
+.subscribe .treeflow-essays .essay-date {
+  color: #d4cde8;
+  font-size: 0.88rem;
+}
+
 .archive {
   display: inline-block;
   margin-top: 1rem;
@@ -789,6 +805,14 @@ body.home .about p.more {
   }
 
   .subscribe .alt {
+    color: var(--forest-muted);
+  }
+
+  .subscribe .treeflow-essays {
+    color: var(--forest-muted);
+  }
+
+  .subscribe .treeflow-essays .essay-date {
     color: var(--forest-muted);
   }
 
