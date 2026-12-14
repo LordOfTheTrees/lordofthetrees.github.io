@@ -12,6 +12,30 @@ redirect_from:
 
 Newest entries are first. This is a record of what changed and what to measure. It is not a running A/B test. Active split tests, if any, live in `_data/experiments.yml`.
 
+## 2026-12-14
+
+Review: [issue #34](https://github.com/LordOfTheTrees/lordofthetrees.github.io/issues/34).
+
+### What broke
+
+After [PR #31](https://github.com/LordOfTheTrees/lordofthetrees.github.io/pull/31) merged on 2026-12-07, `public.treepage_events` stopped receiving rows while `public.visits` kept logging. The table has had zero new rows since 2026-12-07 13:53 UTC.
+
+### Evidence (2026-12-14)
+
+- A probe `POST` with `Content-Type: text/plain;charset=UTF-8`, `Origin` and `Referer` set to `https://lordofthetrees.github.io/`, and body `{"event":"page_view","path":"/x/","session_id":"probe"}` to `https://remarkable-syrniki-5c721e.netlify.app/.netlify/functions/treepage-track` returned **204** but inserted nothing.
+- The same body to the Supabase Edge Function `https://uwwokqqfnqtdlddbvqgk.supabase.co/functions/v1/treepage-track` returned **204** and inserted a row (CORS allows the live origin).
+
+The likely cause is missing `SUPABASE_URL` and/or a service database key on the Netlify site: `netlify/functions/treepage-track.js` could accept the beacon and answer 204 while `insertRow` no-oped.
+
+### What changed
+
+- `assets/js/track.js` now sends product events to the Supabase Edge Function by default (same URL as before, still overridable with `data-endpoint` on the script tag). Payload shape, DNT/GPC opt-out, and `sendBeacon` / `fetch` behavior are unchanged. Visits still use the Netlify `track-visit` path.
+- `netlify/functions/treepage-track.js` returns **503** with a JSON error when Supabase settings are missing or the REST insert is rejected, instead of answering 204 with no row. The function stays deployed for a future Netlify env fix.
+
+### Measurement note
+
+The `post_end_subscribe` pre/post clock in the log below treated merge date as the start. After this fix ships, product telemetry should be trusted again; for that experiment, treat **this merge date** as when the measurement clock effectively restarts.
+
 ## 2026-12-07
 
 Review: [issue #30](https://github.com/LordOfTheTrees/lordofthetrees.github.io/issues/30). `_data/experiments.yml` stays empty. This entry records the measurement fix, IndexNow, the post-end subscribe prompt, and the pre/post record for `post_end_subscribe`.
