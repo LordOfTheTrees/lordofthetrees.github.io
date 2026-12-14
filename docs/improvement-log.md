@@ -14,9 +14,29 @@ Newest entries are first. This is a record of what changed and what to measure. 
 
 ## 2026-12-14
 
-Review: [issue #34](https://github.com/LordOfTheTrees/lordofthetrees.github.io/issues/34), experiment proposals **3** (`internal_link_holdout`, content-only) and **2** (`latest_on_treeflow`, client-side split in `_data/experiments.yml`). The indexing holdout does not use `experiments.yml`.
+Review: [issue #34](https://github.com/LordOfTheTrees/lordofthetrees.github.io/issues/34): product telemetry restore (see below), experiment proposals **3** (`internal_link_holdout`, content-only) and **2** (`latest_on_treeflow`, client-side split in `_data/experiments.yml`), and site-side Substack links. The indexing holdout does not use `experiments.yml`.
 
-### Baseline
+### What broke
+
+After [PR #31](https://github.com/LordOfTheTrees/lordofthetrees.github.io/pull/31) merged on 2026-12-07, `public.treepage_events` stopped receiving rows while `public.visits` kept logging. The table has had zero new rows since 2026-12-07 13:53 UTC.
+
+### Evidence (2026-12-14)
+
+- A probe `POST` with `Content-Type: text/plain;charset=UTF-8`, `Origin` and `Referer` set to `https://lordofthetrees.github.io/`, and body `{"event":"page_view","path":"/x/","session_id":"probe"}` to `https://remarkable-syrniki-5c721e.netlify.app/.netlify/functions/treepage-track` returned **204** but inserted nothing.
+- The same body to the Supabase Edge Function `https://uwwokqqfnqtdlddbvqgk.supabase.co/functions/v1/treepage-track` returned **204** and inserted a row (CORS allows the live origin).
+
+The likely cause is missing `SUPABASE_URL` and/or a service database key on the Netlify site: `netlify/functions/treepage-track.js` could accept the beacon and answer 204 while `insertRow` no-oped.
+
+### What changed (product telemetry)
+
+- `assets/js/track.js` now sends product events to the Supabase Edge Function by default (same URL as before, still overridable with `data-endpoint` on the script tag). Payload shape, DNT/GPC opt-out, experiment assignment, and `sendBeacon` / `fetch` behavior are unchanged aside from the `latest_on_treeflow` fields documented below. Visits still use the Netlify `track-visit` path.
+- `netlify/functions/treepage-track.js` returns **503** with a JSON error when Supabase settings are missing or the REST insert is rejected, instead of answering 204 with no row. The function stays deployed for a future Netlify env fix.
+
+### Measurement note
+
+The `post_end_subscribe` pre/post clock in the log below treated merge date as the start. After this fix ships, product telemetry should be trusted again; for `post_end_subscribe` and `latest_on_treeflow`, treat **this merge date** as when the measurement clock effectively restarts.
+
+### Baseline (indexing and discovery)
 
 Google URL inspection on 2026-12-14:
 
@@ -88,7 +108,7 @@ Client-side A/B on the homepage only.
 - **content:** `_data/treeflow_latest.yml` (hardcoded newest essay from the TreeFlow feed as of 2026-12-14).
 - **exposure:** Homepage `page_view` rows carry `experiment_key` = `latest_on_treeflow` and `variant`; `experiment_exposure` still fires per site convention.
 - **primary metric:** Among homepage `page_view` sessions with `experiment_key` = `latest_on_treeflow`, share with ≥1 `substack_link_click` where `variant` matches and `props.in_block` is true or false (intent: any TreeFlow click while in the experiment).
-- **baseline:** Product telemetry has recorded **no** `substack_link_click` rows since 2026-12-07 (Netlify ingest misconfiguration per [issue #34](https://github.com/LordOfTheTrees/lordofthetrees.github.io/issues/34)); effective click rate **not measurable** until the telemetry fix merges and deploys.
+- **baseline:** Product telemetry has recorded **no** `substack_link_click` rows since 2026-12-07 (silent Netlify ingest per [issue #34](https://github.com/LordOfTheTrees/lordofthetrees.github.io/issues/34)); pre-fix click rate **not measurable**. Post-merge baseline is **0** attributed homepage Substack clicks with the Supabase default beacon.
 - **start:** merge date.
 - **check:** 2027-01-04
 - **read / end:** 2027-01-11

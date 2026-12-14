@@ -9,6 +9,7 @@ const HEADERS = {
 
 let telemetryModule;
 let cachedSalt = null;
+let ingestError = null;
 
 async function shared() {
   if (!telemetryModule) {
@@ -56,7 +57,10 @@ async function getSalt() {
 
 async function insertRow(row) {
   const settings = supabaseSettings();
-  if (!settings) return;
+  if (!settings) {
+    ingestError = { error: 'telemetry unavailable', reason: 'missing_supabase_config' };
+    throw new Error(ingestError.reason);
+  }
 
   const { supabaseRestHeaders } = telemetryModule;
   const response = await fetch(`${settings.url}/rest/v1/treepage_events`, {
@@ -69,6 +73,8 @@ async function insertRow(row) {
   });
   if (!response.ok) {
     console.error('telemetry insert rejected', response.status);
+    ingestError = { error: 'telemetry insert failed', status: response.status };
+    throw new Error('telemetry insert rejected');
   }
 }
 
@@ -108,10 +114,18 @@ function toNetlifyResponse(response) {
 
 exports.handler = async (event) => {
   try {
+    ingestError = null;
     await shared();
     const { handleTelemetry } = telemetryModule;
     const request = netlifyRequest(event);
     const response = await handleTelemetry(request, { getSalt, insert: insertRow });
+    if (ingestError) {
+      return {
+        statusCode: 503,
+        headers: HEADERS,
+        body: JSON.stringify(ingestError)
+      };
+    }
     return await toNetlifyResponse(response);
   } catch (error) {
     console.error('treepage-track error:', error);
