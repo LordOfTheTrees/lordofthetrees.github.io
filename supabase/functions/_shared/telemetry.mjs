@@ -242,6 +242,16 @@ export async function buildRow({ body, headers, salt, now }) {
     row.experiment_key = cleanToken(body.experiment_key, EXPERIMENT_KEY_RE);
     row.variant = cleanToken(body.variant, VARIANT_RE);
     row.props = {};
+  } else if (
+    body.event === 'page_view'
+    || body.event === 'substack_link_click'
+  ) {
+    const key = cleanToken(body.experiment_key, EXPERIMENT_KEY_RE);
+    const variant = cleanToken(body.variant, VARIANT_RE);
+    if (key && variant) {
+      row.experiment_key = key;
+      row.variant = variant;
+    }
   }
   return row;
 }

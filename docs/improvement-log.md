@@ -14,7 +14,7 @@ Newest entries are first. This is a record of what changed and what to measure. 
 
 ## 2026-12-14
 
-Review: [issue #34](https://github.com/LordOfTheTrees/lordofthetrees.github.io/issues/34), experiment proposal 3. `_data/experiments.yml` is for client-side session split tests (`experiment_exposure` in the browser); this holdout is implemented in page content only, so that file is unchanged.
+Review: [issue #34](https://github.com/LordOfTheTrees/lordofthetrees.github.io/issues/34), experiment proposals **3** (`internal_link_holdout`, content-only) and **2** (`latest_on_treeflow`, client-side split in `_data/experiments.yml`). The indexing holdout does not use `experiments.yml`.
 
 ### Baseline
 
@@ -70,11 +70,29 @@ Part of two-way Substack wiring ([issue #34](https://github.com/LordOfTheTrees/l
 - **key:** `substack_site_links` (pre/post; not part of `internal_link_holdout`)
 - **hypothesis:** Outbound links from the site to TreeFlow and its newest essays lift indexed HTML URL count and weekly Search Console impressions (off-site authority and discovery).
 - **baseline (2026-12-14):** 5 of 14 sitemap URLs indexed; 10 impressions in the last 7 days (Search Console root property); no `referrer_domain=substack.com` product sessions on record.
-- **change:** Homepage and `/pages/about/` add a short **Writing on TreeFlow** block linking `https://treeflow.substack.com`, [On Doing Less](https://treeflow.substack.com/p/on-doing-less), and [The Next Step](https://treeflow.substack.com/p/the-next-step) (both published 2026-12-12; URLs from the live feed). `llms.txt` lists the same essays; Person JSON-LD adds `workExample` Article entries (canonical essay URLs, no UTM on identity fields). **No** new or removed links to any of the 7 GitHub Pages blog posts.
+- **change:** `/pages/about/` adds a short **Writing on TreeFlow** block linking `https://treeflow.substack.com`, [On Doing Less](https://treeflow.substack.com/p/on-doing-less), and [The Next Step](https://treeflow.substack.com/p/the-next-step) (both published 2026-12-12; URLs from the live feed). `llms.txt` lists the same essays; Person JSON-LD adds `workExample` Article entries (canonical essay URLs, no UTM on identity fields). The homepage has **no** Substack links outside the `latest_on_treeflow` treatment block (see below). **No** new or removed links to any of the 7 GitHub Pages blog posts.
 - **metrics:** indexed HTML URL count; weekly impressions; optional telemetry `referrer_domain=substack.com` once product tracking is live.
 - **check:** 2027-01-04
 - **read / end:** 2027-01-11
 - **analysis:** Before/after read only (single property; no holdout).
+
+### Experiment (`latest_on_treeflow`)
+
+Client-side A/B on the homepage only.
+
+- **key:** `latest_on_treeflow`
+- **hypothesis:** A homepage **Latest on TreeFlow** block (newest essay title, one-line excerpt, link to the essay, link to the publication) raises the share of homepage sessions with at least one `substack_link_click` to treeflow.substack.com.
+- **unit:** browser tab session (`sessionStorage` seed `tp_exp_seed`; variant = `hash(key + seed)` modulo 2).
+- **arms:** `control` (no block; no Substack `<a href>` on the homepage except none in control) · `treatment` (block shown after client assignment).
+- **assignment:** 50/50 from `_data/experiments.yml`. Block is in the HTML with `hidden`; treatment removes `hidden` in `track.js` before `page_view` to limit flicker. No JavaScript → block stays hidden, no beacon (control; not logged).
+- **content:** `_data/treeflow_latest.yml` (hardcoded newest essay from the TreeFlow feed as of 2026-12-14).
+- **exposure:** Homepage `page_view` rows carry `experiment_key` = `latest_on_treeflow` and `variant`; `experiment_exposure` still fires per site convention.
+- **primary metric:** Among homepage `page_view` sessions with `experiment_key` = `latest_on_treeflow`, share with ≥1 `substack_link_click` where `variant` matches and `props.in_block` is true or false (intent: any TreeFlow click while in the experiment).
+- **baseline:** Product telemetry has recorded **no** `substack_link_click` rows since 2026-12-07 (Netlify ingest misconfiguration per [issue #34](https://github.com/LordOfTheTrees/lordofthetrees.github.io/issues/34)); effective click rate **not measurable** until the telemetry fix merges and deploys.
+- **start:** merge date.
+- **check:** 2027-01-04
+- **read / end:** 2027-01-11
+- **analysis:** 2×2 (arm × clicked yes/no); **Fisher’s exact test** by default (all expected cells under 5 at ~100 homepage sessions). Use chi-square only if every expected cell is ≥5. Report counts and *p* as directional; **~100 sessions detects only a large effect**.
 
 ### Check next
 
@@ -83,6 +101,7 @@ Around **2027-01-04** and again on **2027-01-11**:
 - URL inspection on each of the 7 post URLs; record indexed vs unknown.
 - Fill the crosstab and run Fisher’s exact (directional: treatment indexed proportion vs holdout).
 - Search Console: indexed HTML URLs and weekly impressions for the `substack_site_links` read.
+- `latest_on_treeflow`: homepage session counts per arm and `substack_link_click` rate (Fisher’s exact).
 
 ## 2026-12-07
 
