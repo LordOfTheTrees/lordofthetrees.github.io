@@ -7,7 +7,11 @@
 #       - control
 #       - short
 experiments:
+  # Clock restarted 2026-12-15: block moved above the featured post; exclude earlier exposure from the read.
   - key: latest_on_treeflow
+    started_at: 2026-12-15
+    check_at: 2027-01-05
+    read_at: 2027-01-12
     variants:
       - control
       - treatment

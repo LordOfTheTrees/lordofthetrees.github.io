@@ -12,6 +12,15 @@ redirect_from:
 
 Newest entries are first. This is a record of what changed and what to measure. It is not a running A/B test. Active split tests, if any, live in `_data/experiments.yml`.
 
+## 2026-12-15
+
+### `latest_on_treeflow` clock restart (placement)
+
+After [PR #36](https://github.com/LordOfTheTrees/lordofthetrees.github.io/pull/36) merged, treatment visitors saw the **Latest on TreeFlow** block **after** the homepage post list (below the fold), so most treatment sessions never saw it.
+
+- **Change:** Render the same block at the **top** of the Writing column — directly under the “Writing” heading and above the featured post. Post-row width and typography; subscribe sidebar and `track.js` payloads unchanged (`experiment_key`, `variant`, `props.in_block` on homepage `page_view` and `substack_link_click`). Block stays `hidden` until treatment assignment (control: no visible block, no layout shift).
+- **Clock:** Exclude every `latest_on_treeflow` exposure **before this merge** from the experiment read. **start:** 2026-12-15 · **check:** 2027-01-05 · **read / end:** 2027-01-12 (about three weeks after merge). Dates also recorded on the experiment row in `_data/experiments.yml`.
+
 ## 2026-12-14
 
 Review: [issue #34](https://github.com/LordOfTheTrees/lordofthetrees.github.io/issues/34): product telemetry restore (see below), experiment proposals **3** (`internal_link_holdout`, content-only) and **2** (`latest_on_treeflow`, client-side split in `_data/experiments.yml`), and site-side Substack links. The indexing holdout does not use `experiments.yml`.
