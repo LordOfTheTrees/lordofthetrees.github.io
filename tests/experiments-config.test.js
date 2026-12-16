@@ -23,4 +23,10 @@ test('latest_on_treeflow experiment clock matches site wiring', () => {
 
   const footer = fs.readFileSync(path.join(ROOT, '_includes/footer.html'), 'utf8');
   assert.match(footer, /data-experiments=/);
+
+  const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const blockPos = home.indexOf('home-treeflow-latest.html');
+  const featurePos = home.indexOf('where: "homepage", "feature"');
+  assert.ok(blockPos > -1 && featurePos > -1, 'homepage wires TreeFlow block and featured post');
+  assert.ok(blockPos < featurePos, 'TreeFlow block stays above the featured writing post');
 });
