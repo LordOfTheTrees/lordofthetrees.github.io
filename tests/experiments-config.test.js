@@ -19,6 +19,7 @@ test('latest_on_treeflow experiment clock matches site wiring', () => {
 
   const block = fs.readFileSync(path.join(ROOT, '_includes/home-treeflow-latest.html'), 'utf8');
   assert.match(block, /id="treeflow-latest-block"/);
+  assert.match(block, /\bhidden\b/, 'block starts hidden until treatment assignment in track.js');
   assert.match(block, /latest_on_treeflow_essay/);
 
   const footer = fs.readFileSync(path.join(ROOT, '_includes/footer.html'), 'utf8');

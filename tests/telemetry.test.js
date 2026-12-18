@@ -508,10 +508,12 @@ test('tracker classifies clicks and keeps the experiment variant for the tab', (
   );
 });
 
-test('homepage latest_on_treeflow tags page_view and substack clicks', () => {
+test('homepage latest_on_treeflow control keeps block hidden', () => {
   const block = { hidden: true, classList: { add() {} } };
+  const session = new Map([['tp_exp_seed', 'seed0']]);
   const page = loadTracker({
     path: '/',
+    session,
     experiments: [{ key: 'latest_on_treeflow', variants: ['control', 'treatment'] }],
     scrollHeight: 5000,
     scrollY: 0,
@@ -519,10 +521,25 @@ test('homepage latest_on_treeflow tags page_view and substack clicks', () => {
   });
   const view = page.events().find((event) => event.event === 'page_view');
   assert.equal(view.experiment_key, 'latest_on_treeflow');
-  assert.ok(view.variant === 'control' || view.variant === 'treatment');
-  if (view.variant === 'treatment') {
-    assert.equal(block.hidden, false);
-  }
+  assert.equal(view.variant, 'control');
+  assert.equal(block.hidden, true);
+});
+
+test('homepage latest_on_treeflow treatment reveals block and tags substack clicks', () => {
+  const block = { hidden: true, classList: { add() {} } };
+  const session = new Map([['tp_exp_seed', 'seed1']]);
+  const page = loadTracker({
+    path: '/',
+    session,
+    experiments: [{ key: 'latest_on_treeflow', variants: ['control', 'treatment'] }],
+    scrollHeight: 5000,
+    scrollY: 0,
+    domNodes: { 'treeflow-latest-block': block }
+  });
+  const view = page.events().find((event) => event.event === 'page_view');
+  assert.equal(view.experiment_key, 'latest_on_treeflow');
+  assert.equal(view.variant, 'treatment');
+  assert.equal(block.hidden, false);
 
   const blockWrap = element({ tag: 'div', classes: ['treeflow-latest'] });
   page.fire('document', 'click', {
@@ -534,7 +551,7 @@ test('homepage latest_on_treeflow tags page_view and substack clicks', () => {
   });
   const click = page.events().filter((event) => event.event === 'substack_link_click').pop();
   assert.equal(click.experiment_key, 'latest_on_treeflow');
-  assert.equal(click.variant, view.variant);
+  assert.equal(click.variant, 'treatment');
   assert.equal(click.props.in_block, true);
 });
 
