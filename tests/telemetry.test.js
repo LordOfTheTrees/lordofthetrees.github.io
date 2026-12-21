@@ -508,10 +508,12 @@ test('tracker classifies clicks and keeps the experiment variant for the tab', (
   );
 });
 
-test('homepage latest_on_treeflow tags page_view and substack clicks', () => {
+test('homepage latest_on_treeflow control keeps block hidden', () => {
   const block = { hidden: true, classList: { add() {} } };
+  const session = new Map([['tp_exp_seed', 'seed0']]);
   const page = loadTracker({
     path: '/',
+    session,
     experiments: [{ key: 'latest_on_treeflow', variants: ['control', 'treatment'] }],
     scrollHeight: 5000,
     scrollY: 0,
@@ -519,10 +521,25 @@ test('homepage latest_on_treeflow tags page_view and substack clicks', () => {
   });
   const view = page.events().find((event) => event.event === 'page_view');
   assert.equal(view.experiment_key, 'latest_on_treeflow');
-  assert.ok(view.variant === 'control' || view.variant === 'treatment');
-  if (view.variant === 'treatment') {
-    assert.equal(block.hidden, false);
-  }
+  assert.equal(view.variant, 'control');
+  assert.equal(block.hidden, true);
+});
+
+test('homepage latest_on_treeflow treatment reveals block and tags substack clicks', () => {
+  const block = { hidden: true, classList: { add() {} } };
+  const session = new Map([['tp_exp_seed', 'seed1']]);
+  const page = loadTracker({
+    path: '/',
+    session,
+    experiments: [{ key: 'latest_on_treeflow', variants: ['control', 'treatment'] }],
+    scrollHeight: 5000,
+    scrollY: 0,
+    domNodes: { 'treeflow-latest-block': block }
+  });
+  const view = page.events().find((event) => event.event === 'page_view');
+  assert.equal(view.experiment_key, 'latest_on_treeflow');
+  assert.equal(view.variant, 'treatment');
+  assert.equal(block.hidden, false);
 
   const blockWrap = element({ tag: 'div', classes: ['treeflow-latest'] });
   page.fire('document', 'click', {
@@ -534,7 +551,7 @@ test('homepage latest_on_treeflow tags page_view and substack clicks', () => {
   });
   const click = page.events().filter((event) => event.event === 'substack_link_click').pop();
   assert.equal(click.experiment_key, 'latest_on_treeflow');
-  assert.equal(click.variant, view.variant);
+  assert.equal(click.variant, 'treatment');
   assert.equal(click.props.in_block, true);
 });
 
@@ -619,4 +636,48 @@ test('Netlify treepage-track handler ingests page_view', async () => {
   }
 
   assert.equal(response.statusCode, 204);
+});
+
+test('Netlify treepage-track returns 503 when Supabase insert is rejected', async () => {
+  const envBackup = {
+    TELEMETRY_SALT: process.env.TELEMETRY_SALT,
+    SUPABASE_URL: process.env.SUPABASE_URL,
+    SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY
+  };
+  process.env.TELEMETRY_SALT = SALT;
+  process.env.SUPABASE_URL = 'https://uwwokqqfnqtdlddbvqgk.supabase.co';
+  process.env.SUPABASE_SERVICE_ROLE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.test';
+
+  const previousFetch = global.fetch;
+  global.fetch = async (url) => {
+    if (String(url).includes('/rest/v1/treepage_events')) {
+      return { ok: false, status: 502 };
+    }
+    throw new Error(`unexpected fetch: ${url}`);
+  };
+
+  const { loadHandler } = require('./helpers');
+  const handler = loadHandler('netlify/functions/treepage-track.js');
+  const response = await handler({
+    httpMethod: 'POST',
+    headers: {
+      referer: 'https://lordofthetrees.github.io/',
+      'content-type': 'text/plain;charset=UTF-8',
+      'user-agent': 'TestAgent/1.0',
+      'x-forwarded-for': '203.0.113.4'
+    },
+    body: JSON.stringify({ event: 'page_view', path: '/', device_class: 'desktop' })
+  });
+
+  global.fetch = previousFetch;
+  Object.assign(process.env, envBackup);
+  for (const key of ['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY']) {
+    if (envBackup[key] === undefined) delete process.env[key];
+  }
+
+  assert.equal(response.statusCode, 503);
+  assert.deepEqual(JSON.parse(response.body), {
+    error: 'telemetry insert failed',
+    status: 502
+  });
 });
