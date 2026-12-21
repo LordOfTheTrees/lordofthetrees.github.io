@@ -11,8 +11,9 @@
 
 ## TreeFlow (Substack)
 
-Newer writing lives on Substack at treeflow.substack.com, including essays published December 12, 2026:
+Newer writing lives on Substack at treeflow.substack.com, including essays published December 2026:
 
+- [People Don’t Know What They Want](https://treeflow.substack.com/p/people-dont-know-what-they-want?utm_source=lordofthetrees&utm_medium=site&utm_campaign=llms_treeflow_people_dont_know_what_they_want): Stated preferences versus revealed behavior for Product and Marketing.
 - [On Doing Less](https://treeflow.substack.com/p/on-doing-less?utm_source=lordofthetrees&utm_medium=site&utm_campaign=llms_treeflow_on_doing_less): Fighting maximalist AI by choosing what not to build.
 - [The Next Step](https://treeflow.substack.com/p/the-next-step?utm_source=lordofthetrees&utm_medium=site&utm_campaign=llms_treeflow_the_next_step): Why TreeFlow exists and what the publication covers.
 - [TreeFlow home](https://treeflow.substack.com/?utm_source=lordofthetrees&utm_medium=site&utm_campaign=llms_treeflow): Subscribe to the same writing by email.

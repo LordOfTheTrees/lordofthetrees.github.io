@@ -12,6 +12,20 @@ redirect_from:
 
 Newest entries are first. This is a record of what changed and what to measure. It is not a running A/B test. Active split tests, if any, live in `_data/experiments.yml`.
 
+## 2026-12-21
+
+Review: [issue #40](https://github.com/LordOfTheTrees/lordofthetrees.github.io/issues/40) (two fixes from the weekly improvement review).
+
+### Scope `latest_on_treeflow` telemetry to the homepage
+
+**Problem:** `experiment_exposure` for `latest_on_treeflow` and `experiment_key` on `substack_link_click` were firing on every page, polluting the experiment with non-homepage sessions even though the split applies only on `/`.
+
+**Change:** `assets/js/track.js` uses an `isHome()` helper so `latest_on_treeflow` exposure and substack click tagging run only on `/` or `/index.html`. Other experiments in `_data/experiments.yml` still log exposure site-wide. Homepage `page_view` tagging and treatment block reveal are unchanged.
+
+### Sync newest TreeFlow essay and About bio tense
+
+**Change:** `_data/treeflow_latest.yml` points at **People Don’t Know What They Want** (2026-12-20). About, `person-jsonld.html`, and `llms.txt` list the new essay. About **Elsewhere** copy uses past tense for the Yale MBA (completed 2026).
+
 ## 2026-12-15
 
 ### `latest_on_treeflow` clock restart (placement)
