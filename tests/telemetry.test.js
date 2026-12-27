@@ -523,6 +523,10 @@ test('homepage latest_on_treeflow control keeps block hidden', () => {
   assert.equal(view.experiment_key, 'latest_on_treeflow');
   assert.equal(view.variant, 'control');
   assert.equal(block.hidden, true);
+  const controlExposure = page.events().find(
+    (event) => event.event === 'experiment_exposure' && event.experiment_key === 'latest_on_treeflow'
+  );
+  assert.equal(controlExposure.variant, 'control');
 });
 
 test('homepage latest_on_treeflow treatment reveals block and tags substack clicks', () => {
@@ -540,6 +544,10 @@ test('homepage latest_on_treeflow treatment reveals block and tags substack clic
   assert.equal(view.experiment_key, 'latest_on_treeflow');
   assert.equal(view.variant, 'treatment');
   assert.equal(block.hidden, false);
+  const tfExposure = page.events().find(
+    (event) => event.event === 'experiment_exposure' && event.experiment_key === 'latest_on_treeflow'
+  );
+  assert.equal(tfExposure.variant, 'treatment');
 
   const blockWrap = element({ tag: 'div', classes: ['treeflow-latest'] });
   page.fire('document', 'click', {
@@ -553,6 +561,43 @@ test('homepage latest_on_treeflow treatment reveals block and tags substack clic
   assert.equal(click.experiment_key, 'latest_on_treeflow');
   assert.equal(click.variant, 'treatment');
   assert.equal(click.props.in_block, true);
+});
+
+test('latest_on_treeflow exposure and substack tags only on the homepage', () => {
+  const experiments = [{ key: 'latest_on_treeflow', variants: ['control', 'treatment'] }];
+  const about = loadTracker({
+    path: '/pages/about/',
+    experiments,
+    scrollHeight: 5000,
+    scrollY: 0
+  });
+  const aboutExposures = about.events().filter((event) => event.event === 'experiment_exposure');
+  assert.equal(aboutExposures.some((event) => event.experiment_key === 'latest_on_treeflow'), false);
+  const aboutView = about.events().find((event) => event.event === 'page_view');
+  assert.equal(aboutView.experiment_key, undefined);
+  about.fire('document', 'click', {
+    target: element({
+      tag: 'a',
+      attrs: { href: 'https://treeflow.substack.com/p/people-dont-know-what-they-want' }
+    })
+  });
+  const aboutClick = about.events().filter((event) => event.event === 'substack_link_click').pop();
+  assert.equal(aboutClick.experiment_key, undefined);
+  assert.equal(aboutClick.props.in_block, false);
+
+  const both = [
+    { key: 'latest_on_treeflow', variants: ['control', 'treatment'] },
+    { key: 'example_copy', variants: ['control', 'short'] }
+  ];
+  const mixed = loadTracker({
+    path: '/posts/octagon-elo-launch/',
+    experiments: both,
+    scrollHeight: 5000,
+    scrollY: 0
+  });
+  const mixedExposures = mixed.events().filter((event) => event.event === 'experiment_exposure');
+  assert.equal(mixedExposures.some((event) => event.experiment_key === 'latest_on_treeflow'), false);
+  assert.ok(mixedExposures.some((event) => event.experiment_key === 'example_copy'));
 });
 
 test('tracker falls back to a text/plain keepalive fetch', () => {

@@ -4,7 +4,7 @@ title: About Me
 permalink: /pages/about/
 prose: true
 description: "Andrew Erbs on the gap between how systems are supposed to work and how people behave, from the Navy and Amazon to research at Yale and applied AI at GO Media."
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-21
 redirect_from:
   - /TreePage/pages/about/
 ---
@@ -41,11 +41,12 @@ Selected writing on that quarterback work:
 
 Newer essays are on [TreeFlow](https://treeflow.substack.com/?utm_source=lordofthetrees&utm_medium=site&utm_campaign=about_treeflow) (treeflow.substack.com). Recent posts:
 
+- [People Don’t Know What They Want](https://treeflow.substack.com/p/people-dont-know-what-they-want?utm_source=lordofthetrees&utm_medium=site&utm_campaign=about_treeflow_people_dont_know_what_they_want) (December 20, 2026)
 - [On Doing Less](https://treeflow.substack.com/p/on-doing-less?utm_source=lordofthetrees&utm_medium=site&utm_campaign=about_treeflow_on_doing_less) (December 12, 2026)
 - [The Next Step](https://treeflow.substack.com/p/the-next-step?utm_source=lordofthetrees&utm_medium=site&utm_campaign=about_treeflow_the_next_step) (December 12, 2026)
 
 ## Elsewhere
 
-Outside of all that, I spent years as a nationally ranked Sabre fencer and have trained in five martial arts. I lived in Naples for two years and speak Italian well enough to joke with other Italians about Napoli. I'm currently at Yale finishing my MBA, where I spend a lot of time thinking about behavioral science, markets, and how to apply both to consumer products.
+Outside of all that, I spent years as a nationally ranked Sabre fencer and have trained in five martial arts. I lived in Naples for two years and speak Italian well enough to joke with other Italians about Napoli. I completed my MBA at Yale in 2026, where I spent a lot of time thinking about behavioral science, markets, and how to apply both to consumer products.
 
 If any of that sounds like your kind of person, I'd like to talk.
