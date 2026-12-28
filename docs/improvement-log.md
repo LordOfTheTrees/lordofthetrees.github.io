@@ -12,6 +12,14 @@ redirect_from:
 
 Newest entries are first. This is a record of what changed and what to measure. It is not a running A/B test. Active split tests, if any, live in `_data/experiments.yml`.
 
+## 2026-12-28
+
+### Restore legacy Combat Cognition privacy-policy PDF URL
+
+**Problem:** The App Store listing still points at `/TreePage/assets/documents/combat-cognition-privacy-policy.pdf` from before the site moved to the domain root. That path 404’d after the rename; the PDF at `/assets/documents/combat-cognition-privacy-policy.pdf` was unchanged.
+
+**Change:** Byte-identical copy at `TreePage/assets/documents/combat-cognition-privacy-policy.pdf` so Jekyll publishes it. `TreePage/assets/documents` gets the same `sitemap: false` default as `assets/documents`. Existing `redirect_from` pages under `/TreePage/` are untouched.
+
 ## 2026-12-21
 
 Review: [issue #40](https://github.com/LordOfTheTrees/lordofthetrees.github.io/issues/40) (two fixes from the weekly improvement review).
