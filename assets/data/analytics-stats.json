@@ -1,17 +1,17 @@
 {
-  "totalVisits": 1841,
+  "totalVisits": 1918,
   "visitsAnalyzed": 1000,
   "visitsByCountry": {
-    "United States": 939,
+    "United States": 937,
     "Colombia": 1,
-    "Singapore": 28,
+    "Singapore": 29,
     "Australia": 1,
     "Germany": 2,
     "China": 9,
     "South Africa": 1,
     "Hungary": 1,
     "The Netherlands": 4,
-    "Hong Kong": 3,
+    "Hong Kong": 4,
     "Canada": 2,
     "Brazil": 2,
     "T\u00fcrkiye": 1,
@@ -22,28 +22,26 @@
     "Mexico": 1
   },
   "visitsByRegion": {
-    "North Carolina, United States": 125,
-    "Unknown, United States": 567,
-    "California, United States": 33,
-    "Massachusetts, United States": 1,
-    "Maryland, United States": 5,
-    "Virginia, United States": 91,
+    "Unknown, United States": 549,
     "Washington, United States": 6,
+    "Virginia, United States": 96,
+    "North Carolina, United States": 130,
     "New York, United States": 9,
     "Connecticut, United States": 3,
     "Bogota D.C., Colombia": 1,
-    "Iowa, United States": 22,
+    "California, United States": 29,
+    "Iowa, United States": 24,
     "Ohio, United States": 3,
     "Florida, United States": 1,
-    "Unknown, Singapore": 28,
+    "Unknown, Singapore": 29,
     "New South Wales, Australia": 1,
     "Bavaria, Germany": 1,
     "South Carolina, United States": 3,
     "Beijing, China": 5,
     "Unknown, China": 3,
     "Gauteng, South Africa": 1,
-    "Tennessee, United States": 4,
-    "Nebraska, United States": 3,
+    "Tennessee, United States": 12,
+    "Nebraska, United States": 5,
     "New Mexico, United States": 1,
     "Oregon, United States": 52,
     "North Dakota, United States": 1,
@@ -53,10 +51,10 @@
     "Budapest, Hungary": 1,
     "North Holland, The Netherlands": 3,
     "South Holland, The Netherlands": 1,
-    "Illinois, United States": 1,
+    "Illinois, United States": 5,
     "Texas, United States": 3,
     "Georgia, United States": 1,
-    "Unknown, Hong Kong": 3,
+    "Unknown, Hong Kong": 4,
     "Quebec, Canada": 1,
     "Saxony, Germany": 1,
     "Jiangxi, China": 1,
@@ -72,40 +70,8 @@
   },
   "timeline": [
     {
-      "date": "2026-07-30",
-      "count": 8
-    },
-    {
-      "date": "2026-08-01",
-      "count": 3
-    },
-    {
-      "date": "2026-08-02",
-      "count": 3
-    },
-    {
-      "date": "2026-08-03",
-      "count": 8
-    },
-    {
-      "date": "2026-08-04",
-      "count": 18
-    },
-    {
-      "date": "2026-08-05",
-      "count": 20
-    },
-    {
-      "date": "2026-08-06",
-      "count": 7
-    },
-    {
-      "date": "2026-08-07",
-      "count": 6
-    },
-    {
       "date": "2026-08-08",
-      "count": 5
+      "count": 1
     },
     {
       "date": "2026-08-09",
@@ -618,471 +584,41 @@
     {
       "date": "2026-12-20",
       "count": 4
+    },
+    {
+      "date": "2026-12-21",
+      "count": 45
+    },
+    {
+      "date": "2026-12-22",
+      "count": 3
+    },
+    {
+      "date": "2026-12-23",
+      "count": 2
+    },
+    {
+      "date": "2026-12-24",
+      "count": 2
+    },
+    {
+      "date": "2026-12-25",
+      "count": 18
+    },
+    {
+      "date": "2026-12-26",
+      "count": 3
+    },
+    {
+      "date": "2026-12-27",
+      "count": 3
+    },
+    {
+      "date": "2026-12-28",
+      "count": 1
     }
   ],
   "visits": [
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Raleigh",
-      "timestamp": "2026-07-30T01:22:21.026+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Raleigh",
-      "timestamp": "2026-07-30T01:22:57.881+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Raleigh",
-      "timestamp": "2026-07-30T01:27:23.788+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Raleigh",
-      "timestamp": "2026-07-30T01:28:23.686+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-07-30T08:12:29.311+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Raleigh",
-      "timestamp": "2026-07-30T12:43:17.803+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Raleigh",
-      "timestamp": "2026-07-30T12:43:19.614+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-07-30T16:52:39.274+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-01T01:17:44.473+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-01T07:51:31.093+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-01T12:38:30.134+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-02T03:32:44.08+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-02T07:33:03.806+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-02T14:35:54.106+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-03T01:52:37.165+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-03T07:32:23.934+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-03T09:06:52.725+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-03T12:32:57.221+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-03T13:28:52.486+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-03T15:19:56.947+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-03T15:48:41.234+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "California",
-      "city": "San Jose",
-      "timestamp": "2026-08-03T17:27:04.585+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Cary",
-      "timestamp": "2026-08-04T00:15:30.946+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-04T01:05:43.548+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-04T10:48:22.271+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-04T12:35:12.819+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-04T14:12:18.655+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-04T17:53:04.38+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-04T20:11:44.677+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Cary",
-      "timestamp": "2026-08-04T22:42:22.087+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-04T22:58:45.68+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Cary",
-      "timestamp": "2026-08-04T23:47:18.847+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Cary",
-      "timestamp": "2026-08-04T23:47:20.77+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Cary",
-      "timestamp": "2026-08-04T23:52:45.009+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Cary",
-      "timestamp": "2026-08-04T23:52:46.38+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Cary",
-      "timestamp": "2026-08-04T23:52:46.814+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Cary",
-      "timestamp": "2026-08-04T23:52:47.898+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Cary",
-      "timestamp": "2026-08-04T23:52:49.67+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Cary",
-      "timestamp": "2026-08-04T23:52:50.436+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Cary",
-      "timestamp": "2026-08-04T23:52:51.597+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Cary",
-      "timestamp": "2026-08-05T01:23:37.146+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Cary",
-      "timestamp": "2026-08-05T01:23:39.238+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Cary",
-      "timestamp": "2026-08-05T01:23:40.313+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Cary",
-      "timestamp": "2026-08-05T01:23:42.477+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Cary",
-      "timestamp": "2026-08-05T01:23:46.382+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Cary",
-      "timestamp": "2026-08-05T01:23:49.279+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Cary",
-      "timestamp": "2026-08-05T11:52:28.076+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Cary",
-      "timestamp": "2026-08-05T11:52:30.075+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Cary",
-      "timestamp": "2026-08-05T11:52:30.769+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Cary",
-      "timestamp": "2026-08-05T11:52:41.019+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Cary",
-      "timestamp": "2026-08-05T11:52:59.37+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Massachusetts",
-      "city": "Medford",
-      "timestamp": "2026-08-05T17:25:35.134+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-05T17:36:18.458+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Maryland",
-      "city": "Ft. Washington",
-      "timestamp": "2026-08-05T20:36:52.141+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Maryland",
-      "city": "Ft. Washington",
-      "timestamp": "2026-08-05T20:37:11.517+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Maryland",
-      "city": "Ft. Washington",
-      "timestamp": "2026-08-05T20:37:15.39+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Maryland",
-      "city": "Ft. Washington",
-      "timestamp": "2026-08-05T20:39:37.52+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Maryland",
-      "city": "Ft. Washington",
-      "timestamp": "2026-08-05T20:39:48.869+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "California",
-      "city": "San Jose",
-      "timestamp": "2026-08-05T20:42:39.03+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-05T22:27:44.1+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-06T11:54:13.26+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "North Carolina",
-      "city": "Cary",
-      "timestamp": "2026-08-06T12:26:41.533+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-06T13:09:51.369+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-06T16:55:12.356+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-06T19:46:57.375+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-06T19:59:57.196+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-06T20:10:04.863+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-07T04:20:20.091+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-07T12:53:47.147+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-07T13:46:54.575+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "California",
-      "city": "Fremont",
-      "timestamp": "2026-08-07T15:02:28.589+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "California",
-      "city": "Fremont",
-      "timestamp": "2026-08-07T15:03:00.691+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Virginia",
-      "city": "Ashburn",
-      "timestamp": "2026-08-07T19:13:44.667+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-08T06:31:00.483+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-08T09:20:05.566+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-08T09:55:27.256+00:00"
-    },
-    {
-      "country": "United States",
-      "region": "Unknown",
-      "city": "Unknown",
-      "timestamp": "2026-08-08T11:07:15.744+00:00"
-    },
     {
       "country": "United States",
       "region": "Unknown",
@@ -6620,7 +6156,469 @@
       "region": "Unknown",
       "city": "Unknown",
       "timestamp": "2026-12-20T13:58:31.174+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-21T07:08:11.306+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-21T08:57:56.217+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-21T08:57:58.609+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Virginia",
+      "city": "Ashburn",
+      "timestamp": "2026-12-21T10:02:48.044+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-21T14:03:33.222+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Virginia",
+      "city": "Ashburn",
+      "timestamp": "2026-12-21T14:10:42.716+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T14:13:19.478+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T14:13:26.75+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T14:13:33.055+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T14:13:37.545+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T14:13:48.779+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T14:13:59.489+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T14:14:05.779+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T14:14:12.302+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T14:14:18.624+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T14:14:23.036+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T14:14:34.134+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T14:14:44.949+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-21T16:45:46.792+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-21T17:50:05.829+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T20:11:54.5+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T20:11:56.173+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T20:11:57.497+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T20:11:58.905+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T20:12:08.433+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T20:12:11.28+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T20:12:14.022+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T20:12:16.743+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Virginia",
+      "city": "Ashburn",
+      "timestamp": "2026-12-21T20:12:44.247+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T20:13:07.704+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-21T20:13:09.368+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T20:13:10.618+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T20:13:13.645+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T20:13:16.377+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T20:13:19.092+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T20:13:21.817+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T20:13:48.754+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T20:13:56.717+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T20:14:09.658+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T20:14:27.738+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T20:14:33.975+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T20:14:35.284+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T20:14:36.414+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "North Carolina",
+      "city": "Charlotte",
+      "timestamp": "2026-12-21T20:14:37.633+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-21T22:16:41.627+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-22T10:42:55.165+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-22T10:42:58.636+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-22T15:29:36.921+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-23T10:20:08.069+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-23T15:42:53.758+00:00"
+    },
+    {
+      "country": "Hong Kong",
+      "region": "Unknown",
+      "city": "Hong Kong",
+      "timestamp": "2026-12-24T09:07:04.099+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-24T11:40:15.664+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-25T06:09:02.83+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Virginia",
+      "city": "Ashburn",
+      "timestamp": "2026-12-25T10:05:33.662+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-25T10:59:57.865+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Tennessee",
+      "city": "Gallatin",
+      "timestamp": "2026-12-25T20:43:16.993+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Nebraska",
+      "city": "Springfield",
+      "timestamp": "2026-12-25T20:44:15.995+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Nebraska",
+      "city": "Springfield",
+      "timestamp": "2026-12-25T20:45:01.692+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Illinois",
+      "city": "DeKalb",
+      "timestamp": "2026-12-25T20:45:09.446+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Tennessee",
+      "city": "Gallatin",
+      "timestamp": "2026-12-25T20:45:55.512+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Tennessee",
+      "city": "Gallatin",
+      "timestamp": "2026-12-25T20:45:57.644+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Tennessee",
+      "city": "Gallatin",
+      "timestamp": "2026-12-25T20:46:17.73+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Iowa",
+      "city": "Altoona",
+      "timestamp": "2026-12-25T20:46:35.042+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Illinois",
+      "city": "DeKalb",
+      "timestamp": "2026-12-25T20:46:52.604+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Tennessee",
+      "city": "Gallatin",
+      "timestamp": "2026-12-25T20:47:19.133+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Illinois",
+      "city": "DeKalb",
+      "timestamp": "2026-12-25T20:47:27.818+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Illinois",
+      "city": "DeKalb",
+      "timestamp": "2026-12-25T20:47:30.453+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Tennessee",
+      "city": "Gallatin",
+      "timestamp": "2026-12-25T20:47:42.991+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Tennessee",
+      "city": "Gallatin",
+      "timestamp": "2026-12-25T20:48:29.778+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Tennessee",
+      "city": "Gallatin",
+      "timestamp": "2026-12-25T20:48:31.42+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-26T10:12:35.203+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-26T22:44:18.388+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-26T22:44:18.393+00:00"
+    },
+    {
+      "country": "Singapore",
+      "region": "Unknown",
+      "city": "Unknown",
+      "timestamp": "2026-12-27T01:18:55.095+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Virginia",
+      "city": "Ashburn",
+      "timestamp": "2026-12-27T10:04:13.413+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Virginia",
+      "city": "Boydton",
+      "timestamp": "2026-12-27T22:56:31.138+00:00"
+    },
+    {
+      "country": "United States",
+      "region": "Iowa",
+      "city": "Des Moines",
+      "timestamp": "2026-12-28T01:42:57.741+00:00"
     }
   ],
-  "lastUpdated": "2026-12-21T04:04:19.512099+00:00"
+  "lastUpdated": "2026-12-28T04:53:44.930507+00:00"
 }
