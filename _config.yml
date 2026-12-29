@@ -37,6 +37,11 @@ defaults:
       path: "assets/documents"
     values:
       sitemap: false
+  # Legacy TreePage path for App Store privacy-policy URL; same sitemap rule.
+  - scope:
+      path: "TreePage/assets/documents"
+    values:
+      sitemap: false
   # Plain-text guide for models. Not a page to index.
   - scope:
       path: "llms.txt"
